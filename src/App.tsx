@@ -38,8 +38,6 @@ import {
   Send,
   Eye,
   Instagram,
-  Facebook,
-  Youtube,
   RotateCw,
   HelpCircle,
   ChevronDown,
@@ -373,6 +371,25 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  useEffect(() => {
+    const sectionIds = ['home', 'services', 'about', 'gallery', 'contact'];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveNav(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: '-30% 0px -55% 0px', threshold: 0.05 }
+    );
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
   const showToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 2800);
@@ -472,8 +489,8 @@ export default function App() {
       </div>
 
       {/* CURVED WHITE HEADER (3-Zone Top Bar Contract) */}
-      <header className="md:sticky md:top-0 z-40 bg-white border-b border-slate-200/80 shadow-sm md:rounded-b-[1.75rem]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-8">
+      <header className="md:sticky md:top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-slate-200/80 shadow-[0_6px_24px_-12px_rgba(7,26,74,0.16)] md:rounded-b-[1.75rem]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[76px] flex items-center justify-between gap-8">
           {/* Zone 1: Brand Wordmark */}
           <a
             href="#home"
@@ -481,11 +498,11 @@ export default function App() {
               e.preventDefault();
               scrollToSection('home', 'home');
             }}
-            className="flex items-center gap-2.5 shrink-0 whitespace-nowrap"
+            className="flex items-center gap-2.5 shrink-0 whitespace-nowrap group"
           >
             <div className="relative flex items-center justify-center pt-1.5">
               <svg
-                className="w-5 h-5 text-amber-400 absolute -top-1.5 left-1.5 drop-shadow-sm"
+                className="w-5 h-5 text-amber-400 absolute -top-1.5 left-1.5 drop-shadow-sm transition-transform duration-200 group-hover:-translate-y-0.5"
                 viewBox="0 0 24 24"
                 fill="currentColor"
                 aria-hidden="true"
@@ -518,14 +535,16 @@ export default function App() {
                   e.preventDefault();
                   scrollToSection(item.id, item.id);
                 }}
-                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors hover:text-[#0B358D] ${
+                className={`relative py-1.5 whitespace-nowrap shrink-0 transition-colors hover:text-[#0B358D] ${
                   activeNav === item.id ? 'text-[#0B358D] font-bold' : ''
                 }`}
               >
                 <span>{item.label}</span>
-                {activeNav === item.id && (
-                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#EAB308] rounded-full" />
-                )}
+                <span
+                  className={`absolute bottom-0 left-0 right-0 h-0.5 bg-[#EAB308] rounded-full transition-transform duration-200 origin-left ${
+                    activeNav === item.id ? 'scale-x-100' : 'scale-x-0'
+                  }`}
+                />
               </a>
             ))}
           </nav>
@@ -535,7 +554,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => scrollToSection('contact', 'contact')}
-              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FACC15] to-[#EAB308] hover:from-[#FDE047] hover:to-[#FACC15] text-[#071A4A] font-display font-extrabold text-xs sm:text-sm shadow-sm transition-transform duration-150 hover:scale-[1.02] whitespace-nowrap shrink-0 cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl btn-gold-premium text-[#071A4A] font-display font-extrabold text-xs sm:text-sm whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Get Started</span>
               <ArrowRight className="w-4 h-4" />
@@ -592,25 +611,25 @@ export default function App() {
 
       {/* ROYAL NAVY HERO SECTION */}
       <section id="home" className="hero-navy-surface text-white relative overflow-hidden pt-10 pb-20 sm:pt-14 sm:pb-24 px-4 sm:px-6 lg:px-8">
-        {/* Subtle Gold Radial Highlight */}
+        <div className="hero-subtle-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
         <div className="absolute -top-24 -left-24 w-96 h-96 bg-amber-400/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-[420px] h-[420px] bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-[440px] h-[440px] bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Column: Core Proposition */}
             <div className="lg:col-span-6 space-y-5 text-center lg:text-left">
               <div className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-amber-300 tracking-wide">
-                <span className="w-6 h-0.5 bg-amber-400 rounded-full" aria-hidden="true" />
+                <span className="w-7 h-0.5 bg-gradient-to-r from-amber-300 to-amber-500 rounded-full" aria-hidden="true" />
                 <span>Welcome to SP Fast Services</span>
               </div>
 
               <h1
-                className="font-display font-black tracking-tight text-white leading-[1.1] max-w-xl mx-auto lg:mx-0"
+                className="font-display font-black tracking-tight text-white leading-[1.08] max-w-xl mx-auto lg:mx-0"
                 style={{ fontSize: 'clamp(2.25rem, 4.4vw, 3.75rem)', textWrap: 'balance' }}
               >
                 Your Work...{' '}
-                <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-[#FDE047] via-[#FACC15] to-[#F59E0B]">
+                <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-[#FEF08A] via-[#FACC15] to-[#F59E0B]">
                   Our Priority
                   <svg
                     className="absolute -bottom-2 left-0 w-full h-3 text-amber-400"
@@ -629,16 +648,16 @@ export default function App() {
                 </span>
               </h1>
 
-              <div className="space-y-2 pt-1">
+              <div className="space-y-2.5 pt-1">
                 <p className="text-lg sm:text-xl font-semibold text-slate-100">
                   Digital &amp; Online Services at Your Fingertips
                 </p>
-                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs sm:text-sm text-amber-200/95 font-medium">
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-xs sm:text-sm text-amber-200/90 font-medium">
                   <span>All Online Services Under One Roof</span>
                   <span aria-hidden="true">·</span>
                   <span>Pan India Service</span>
                   <span aria-hidden="true">·</span>
-                  <span>Fast, Reliable &amp; Secure</span>
+                  <span>24–48 Hr Turnaround</span>
                 </div>
               </div>
 
@@ -647,7 +666,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => scrollToSection('services', 'services')}
-                  className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#FACC15] to-[#EAB308] hover:from-[#FDE047] hover:to-[#FACC15] text-[#071A4A] font-display font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/20 transition-transform duration-150 hover:scale-[1.02] flex items-center gap-2 whitespace-nowrap cursor-pointer"
+                  className="px-6 py-3.5 rounded-xl btn-gold-premium text-[#071A4A] font-display font-extrabold text-sm sm:text-base flex items-center gap-2 whitespace-nowrap cursor-pointer"
                 >
                   <span>Explore Services</span>
                   <ArrowRight className="w-4 h-4" />
@@ -656,7 +675,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setShowCardModal(true)}
-                  className="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/25 text-white font-semibold text-sm transition-colors flex items-center gap-2 whitespace-nowrap cursor-pointer"
+                  className="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 backdrop-blur-sm border border-white/25 text-white font-semibold text-sm transition-colors flex items-center gap-2 whitespace-nowrap cursor-pointer"
                 >
                   <Eye className="w-4 h-4 text-amber-300" />
                   <span>View Visiting Card</span>
@@ -664,34 +683,36 @@ export default function App() {
               </div>
             </div>
 
-            {/* Right Column: Instant-Load Laptop Workspace Visual */}
+            {/* Right Column: Executive Framed Laptop Workspace Visual */}
             <div className="lg:col-span-6 relative">
-              <div className="relative rounded-3xl overflow-hidden border-2 border-amber-400/45 shadow-2xl bg-[#041133]">
-                <img
-                  src={heroLaptopFast}
-                  alt="SP Fast Services digital workspace portal on laptop"
-                  width={920}
-                  height={517}
-                  loading="eager"
-                  decoding="sync"
-                  fetchPriority="high"
-                  className="w-full h-auto object-cover block"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#041133]/85 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-4">
-                  <span className="font-brush text-2xl sm:text-3xl text-amber-300 drop-shadow-md">
-                    Grow Your Business With Us
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleOpenWhatsApp('Hello SP Fast Services, I want to inquire about your online services.')
-                    }
-                    className="px-3.5 py-2 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs flex items-center gap-1.5 shadow-lg whitespace-nowrap cursor-pointer"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5 fill-current" />
-                    <span>Instant Chat</span>
-                  </button>
+              <div className="p-2 rounded-[1.75rem] bg-white/10 backdrop-blur-md border border-white/20 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.65)]">
+                <div className="relative rounded-[1.25rem] overflow-hidden border border-amber-400/40 bg-[#041133]">
+                  <img
+                    src={heroLaptopFast}
+                    alt="SP Fast Services digital workspace portal on laptop"
+                    width={920}
+                    height={517}
+                    loading="eager"
+                    decoding="sync"
+                    fetchPriority="high"
+                    className="w-full h-auto object-cover block"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#041133]/90 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-4">
+                    <span className="font-brush text-2xl sm:text-3xl text-amber-300 drop-shadow-md">
+                      Grow Your Business With Us
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleOpenWhatsApp('Hello SP Fast Services, I want to inquire about your online services.')
+                      }
+                      className="px-3.5 py-2 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs flex items-center gap-1.5 shadow-lg whitespace-nowrap cursor-pointer transition-colors"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5 fill-current" />
+                      <span>Instant Chat</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -786,39 +807,43 @@ export default function App() {
           </div>
 
           {/* White Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredServices.map((service) => (
               <button
                 key={service.id}
                 type="button"
                 onClick={() => setActiveServiceModal(service)}
-                className="service-card-white rounded-2xl p-5 text-left flex items-center justify-between gap-4 cursor-pointer group w-full"
+                className="service-card-white rounded-2xl p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer group w-full"
               >
-                <div className="flex items-start gap-3.5 min-w-0">
+                <div className="flex items-start gap-4 min-w-0">
                   <div
-                    className={`w-12 h-12 rounded-xl ${service.iconAccent} flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105`}
+                    className={`w-12 h-12 rounded-xl ${service.iconAccent} group-hover:bg-[#071A4A] group-hover:text-[#FACC15] flex items-center justify-center shrink-0 transition-colors duration-200`}
                   >
                     {service.icon}
                   </div>
-                  <div className="min-w-0 space-y-0.5">
+                  <div className="min-w-0 space-y-1">
                     <h3 className="font-display font-bold text-base text-[#0B1A3C] leading-snug group-hover:text-[#0B358D] transition-colors">
                       {service.title}
                     </h3>
                     <p className="text-xs text-slate-600 leading-relaxed">
                       {service.subtitle}
                     </p>
-                    {service.hindi && (
-                      <p className="text-xs font-semibold text-[#0B358D] pt-0.5">
-                        {service.hindi}
-                      </p>
-                    )}
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] pt-0.5">
+                      {service.hindi && (
+                        <>
+                          <span className="font-semibold text-[#0B358D]">{service.hindi}</span>
+                          <span className="text-slate-300" aria-hidden="true">·</span>
+                        </>
+                      )}
+                      <span className="font-medium text-slate-500 tabular-nums">{service.turnaround}</span>
+                    </div>
                     <span className="inline-flex items-center gap-1 text-xs font-bold text-[#B45309] pt-1">
                       <span>Know More</span>
-                      <ArrowRight className="w-3 h-3 transition-transform duration-150 group-hover:translate-x-1" />
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />
                     </span>
                   </div>
                 </div>
-                <ChevronRight className="w-5 h-5 text-slate-400 group-hover:text-[#0B358D] shrink-0 transition-transform duration-150 group-hover:translate-x-0.5" />
+                <ChevronRight className="w-5 h-5 text-slate-300 group-hover:text-[#0B358D] shrink-0 transition-transform duration-150 group-hover:translate-x-0.5" />
               </button>
             ))}
           </div>
@@ -853,48 +878,48 @@ export default function App() {
           {/* Why Choose SP Fast Services Bar */}
           <div
             id="why-us"
-            className="rounded-3xl overflow-hidden shadow-xl border border-blue-900/20 grid grid-cols-1 lg:grid-cols-12"
+            className="rounded-3xl overflow-hidden shadow-[0_20px_50px_-16px_rgba(7,26,74,0.3)] border border-blue-900/20 grid grid-cols-1 lg:grid-cols-12"
           >
             {/* Left Navy 4-Pillar Strip */}
-            <div className="lg:col-span-9 bg-gradient-to-br from-[#061844] via-[#0B286E] to-[#071A4A] p-6 sm:p-8 text-white flex flex-col justify-center space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="lg:col-span-9 hero-navy-surface p-6 sm:p-9 text-white flex flex-col justify-center space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
                 <h2 className="font-display font-black text-xl sm:text-2xl tracking-tight">
                   Why Choose <span className="text-[#FACC15]">SP Fast Services?</span>
                 </h2>
-                <span className="text-xs text-slate-300">Fast · Reliable · Secure</span>
+                <span className="text-xs text-amber-200/90 font-medium">Fast · Reliable · Secure</span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-6">
-                <div className="flex flex-col items-start gap-2">
-                  <div className="w-10 h-10 rounded-xl bg-amber-400/15 text-[#FACC15] flex items-center justify-center">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:divide-x sm:divide-white/10">
+                <div className="flex flex-col items-start gap-2 sm:pr-4">
+                  <div className="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/25 text-[#FACC15] flex items-center justify-center">
                     <Zap className="w-5 h-5" />
                   </div>
                   <div className="font-display font-bold text-sm text-white">Fast Delivery</div>
-                  <div className="text-xs text-slate-300">Same-day &amp; 24–48 hr turnaround</div>
+                  <div className="text-xs text-slate-300 leading-relaxed">Same-day &amp; 24–48 hr turnaround</div>
                 </div>
 
-                <div className="flex flex-col items-start gap-2">
-                  <div className="w-10 h-10 rounded-xl bg-amber-400/15 text-[#FACC15] flex items-center justify-center">
+                <div className="flex flex-col items-start gap-2 sm:px-4">
+                  <div className="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/25 text-[#FACC15] flex items-center justify-center">
                     <ShieldCheck className="w-5 h-5" />
                   </div>
                   <div className="font-display font-bold text-sm text-white">Trusted Service</div>
-                  <div className="text-xs text-slate-300">100% confidential &amp; accurate filing</div>
+                  <div className="text-xs text-slate-300 leading-relaxed">100% confidential &amp; accurate filing</div>
                 </div>
 
-                <div className="flex flex-col items-start gap-2">
-                  <div className="w-10 h-10 rounded-xl bg-amber-400/15 text-[#FACC15] flex items-center justify-center">
+                <div className="flex flex-col items-start gap-2 sm:px-4">
+                  <div className="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/25 text-[#FACC15] flex items-center justify-center">
                     <Headphones className="w-5 h-5" />
                   </div>
                   <div className="font-display font-bold text-sm text-white">Direct Support</div>
-                  <div className="text-xs text-slate-300">Dedicated Call &amp; WhatsApp desk</div>
+                  <div className="text-xs text-slate-300 leading-relaxed">Dedicated Call &amp; WhatsApp desk</div>
                 </div>
 
-                <div className="flex flex-col items-start gap-2">
-                  <div className="w-10 h-10 rounded-xl bg-amber-400/15 text-[#FACC15] flex items-center justify-center">
+                <div className="flex flex-col items-start gap-2 sm:pl-4">
+                  <div className="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/25 text-[#FACC15] flex items-center justify-center">
                     <Star className="w-5 h-5 fill-current" />
                   </div>
                   <div className="font-display font-bold text-sm text-white">Quality Work</div>
-                  <div className="text-xs text-slate-300">Clean print &amp; digital standards</div>
+                  <div className="text-xs text-slate-300 leading-relaxed">Clean print &amp; digital standards</div>
                 </div>
               </div>
             </div>
@@ -928,8 +953,8 @@ export default function App() {
           </div>
 
           {/* About SP Fast Services Split Card */}
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            <div className="lg:col-span-5 relative min-h-[240px] bg-[#061844]">
+          <div className="bg-white rounded-3xl border border-slate-200/90 shadow-[0_14px_40px_-14px_rgba(7,26,74,0.12)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <div className="lg:col-span-5 relative min-h-[260px] bg-[#061844] lg:border-r-4 lg:border-amber-400">
               <img
                 src={aboutHandshakeFast}
                 alt="Business partnership handshake representing SP Fast Services"
@@ -940,7 +965,7 @@ export default function App() {
                 className="w-full h-full object-cover block"
               />
             </div>
-            <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center space-y-4">
+            <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-center space-y-4">
               <div className="text-xs font-bold uppercase tracking-widest text-[#B45309]">
                 About SP Fast Services
               </div>
@@ -950,14 +975,14 @@ export default function App() {
               >
                 Building Your Digital Future with Speed &amp; Clarity
               </h2>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
                 We provide a complete range of online and offline services with a professional approach, fast delivery, and dependable support. From setting up your business website, logo, and visiting cards to filing GST, TIN, TDS, and PAN applications, our goal is to keep your work effortless.
               </p>
-              <div className="pt-2 flex flex-wrap items-center gap-4">
+              <div className="pt-3 flex flex-wrap items-center gap-4 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => scrollToSection('contact', 'contact')}
-                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FACC15] to-[#EAB308] hover:from-[#FDE047] hover:to-[#FACC15] text-[#071A4A] font-display font-extrabold text-xs sm:text-sm shadow-sm flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl btn-gold-premium text-[#071A4A] font-display font-extrabold text-xs sm:text-sm flex items-center gap-2 cursor-pointer"
                 >
                   <span>Know More</span>
                   <ArrowRight className="w-4 h-4" />
@@ -1019,7 +1044,7 @@ export default function App() {
                   cardFlipSide === 'back' ? 'rotate-y-180' : ''
                 }`}
               >
-                <div className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden border-2 border-slate-200 bg-[#041442] backface-hidden shadow-lg">
+                <div className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden border border-slate-200/90 ring-1 ring-[#071A4A]/5 bg-[#041442] backface-hidden shadow-[0_18px_40px_-14px_rgba(7,26,74,0.28)] group-hover:shadow-[0_22px_48px_-12px_rgba(7,26,74,0.35)] transition-shadow duration-300">
                   <img
                     src={cardFrontFast}
                     alt="SP Fast Services Visiting Card Front"
@@ -1029,7 +1054,7 @@ export default function App() {
                     decoding="sync"
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end p-4 pointer-events-none">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4 pointer-events-none">
                     <div className="flex items-center justify-between w-full text-white text-xs font-bold">
                       <span>Front Side · Click to Zoom HD</span>
                       <Eye className="w-4 h-4 text-[#FACC15]" />
@@ -1037,7 +1062,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden border-2 border-amber-400 bg-[#041442] backface-hidden rotate-y-180 shadow-lg">
+                <div className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden border-2 border-amber-400/90 bg-[#041442] backface-hidden rotate-y-180 shadow-[0_18px_40px_-14px_rgba(7,26,74,0.28)]">
                   <img
                     src={cardBackFast}
                     alt="SP Fast Services Visiting Card Back"
@@ -1047,7 +1072,7 @@ export default function App() {
                     decoding="sync"
                     className="w-full h-full object-contain"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end p-4 pointer-events-none">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4 pointer-events-none">
                     <div className="flex items-center justify-between w-full text-white text-xs font-bold">
                       <span>Back Side · Click to Zoom HD</span>
                       <Eye className="w-4 h-4 text-[#FACC15]" />
@@ -1092,9 +1117,9 @@ export default function App() {
               ].map((item) => (
                 <div
                   key={item.step}
-                  className="p-4 rounded-2xl bg-[#F4F7FC] border border-slate-200 flex items-start gap-4"
+                  className="p-4 sm:p-5 rounded-2xl bg-[#F4F7FC] border border-slate-200/90 hover:border-blue-200 hover:bg-white hover:shadow-[0_10px_26px_-12px_rgba(7,26,74,0.14)] transition-all duration-200 flex items-start gap-4"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#071A4A] text-[#FACC15] font-display font-black text-sm flex items-center justify-center shrink-0 tabular-nums">
+                  <div className="w-10 h-10 rounded-xl bg-[#071A4A] text-[#FACC15] font-display font-black text-sm flex items-center justify-center shrink-0 tabular-nums shadow-sm ring-1 ring-amber-400/20">
                     {item.step}
                   </div>
                   <div>
@@ -1110,33 +1135,37 @@ export default function App() {
 
       {/* LET'S GROW TOGETHER CTA BANNER */}
       <section className="py-10 px-4 sm:px-6 lg:px-8 bg-[#F4F7FC]">
-        <div className="max-w-7xl mx-auto rounded-3xl overflow-hidden shadow-xl bg-gradient-to-r from-[#061844] via-[#0B2B78] to-[#061844] text-white p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6 border border-blue-900/40">
-          <div className="flex items-center gap-4 text-center sm:text-left flex-col sm:flex-row">
-            <img
-              src={ctaMegaphoneFast}
-              alt="Announcement megaphone"
-              width={84}
-              height={84}
-              loading="eager"
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-amber-400/40 shrink-0"
-            />
+        <div className="relative max-w-7xl mx-auto rounded-3xl overflow-hidden shadow-[0_20px_48px_-14px_rgba(7,26,74,0.35)] hero-navy-surface text-white p-6 sm:p-9 flex flex-col lg:flex-row items-center justify-between gap-6 border border-blue-900/50">
+          <div className="absolute inset-0 hero-subtle-grid pointer-events-none opacity-80" aria-hidden="true" />
+
+          <div className="relative flex items-center gap-4 sm:gap-5 text-center sm:text-left flex-col sm:flex-row">
+            <div className="p-1.5 rounded-2xl bg-white/10 backdrop-blur-xs border border-amber-400/35 shrink-0 shadow-lg">
+              <img
+                src={ctaMegaphoneFast}
+                alt="Announcement megaphone"
+                width={84}
+                height={84}
+                loading="eager"
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover block"
+              />
+            </div>
             <div>
               <h2 className="font-display font-black text-2xl sm:text-3xl text-white">
                 Let&apos;s <span className="text-[#FACC15]">Grow Together!</span>
               </h2>
-              <p className="text-sm text-slate-200 mt-1">
+              <p className="text-sm text-slate-200 mt-1 max-w-xl">
                 Get in touch for any online service, design, printing, or tax compliance query.
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+          <div className="relative flex flex-wrap items-center justify-center gap-3 shrink-0">
             <button
               type="button"
               onClick={() =>
                 handleOpenWhatsApp('Hello SP Fast Services, I want to discuss my service requirements.')
               }
-              className="px-6 py-3.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-display font-extrabold text-sm shadow-lg flex items-center gap-2 whitespace-nowrap cursor-pointer"
+              className="px-6 py-3.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-display font-extrabold text-sm shadow-lg flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
             >
               <MessageCircle className="w-4 h-4 fill-current" />
               <span>Chat on WhatsApp</span>
@@ -1145,7 +1174,7 @@ export default function App() {
 
             <a
               href={`tel:+91${PHONE_NUMBER}`}
-              className="px-5 py-3.5 rounded-xl bg-gradient-to-r from-[#FACC15] to-[#EAB308] hover:from-[#FDE047] hover:to-[#FACC15] text-[#071A4A] font-display font-extrabold text-sm shadow-lg flex items-center gap-2 whitespace-nowrap tabular-nums"
+              className="px-5 py-3.5 rounded-xl btn-gold-premium text-[#071A4A] font-display font-extrabold text-sm flex items-center gap-2 whitespace-nowrap tabular-nums"
             >
               <Phone className="w-4 h-4 fill-current" />
               <span>{PHONE_NUMBER}</span>
@@ -1172,7 +1201,7 @@ export default function App() {
             </div>
 
             <div className="space-y-3">
-              <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-center justify-between gap-3">
+              <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-[0_8px_22px_-12px_rgba(7,26,74,0.1)] flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3.5">
                   <div className="w-11 h-11 rounded-xl bg-emerald-50 text-[#16A34A] flex items-center justify-center shrink-0">
                     <Phone className="w-5 h-5" />
@@ -1186,21 +1215,21 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => handleCopy(PHONE_NUMBER, 'phone number')}
-                    className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer"
+                    className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer transition-colors"
                     title="Copy Phone Number"
                   >
                     <Copy className="w-4 h-4" />
                   </button>
                   <a
                     href={`tel:+91${PHONE_NUMBER}`}
-                    className="px-3.5 py-2 rounded-lg bg-[#071A4A] text-white font-bold text-xs hover:bg-[#0B2B78]"
+                    className="px-3.5 py-2 rounded-lg bg-[#071A4A] text-white font-bold text-xs hover:bg-[#0B2B78] transition-colors"
                   >
                     Call
                   </a>
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-center justify-between gap-3">
+              <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-[0_8px_22px_-12px_rgba(7,26,74,0.1)] flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3.5 min-w-0">
                   <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#0B358D] flex items-center justify-center shrink-0">
                     <Mail className="w-5 h-5" />
@@ -1215,14 +1244,14 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleCopy(EMAIL_ADDRESS, 'email address')}
-                  className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 shrink-0 cursor-pointer"
+                  className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 shrink-0 cursor-pointer transition-colors"
                   title="Copy Email Address"
                 >
                   <Copy className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-center gap-3.5">
+              <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-[0_8px_22px_-12px_rgba(7,26,74,0.1)] flex items-center gap-3.5">
                 <div className="w-11 h-11 rounded-xl bg-amber-50 text-[#B45309] flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5" />
                 </div>
@@ -1236,7 +1265,7 @@ export default function App() {
           </div>
 
           {/* Right: Quick WhatsApp Inquiry Form */}
-          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-lg">
+          <div className="lg:col-span-7 bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-[0_16px_44px_-16px_rgba(7,26,74,0.14)]">
             <div className="space-y-4">
               <div>
                 <h3 className="text-xl font-black font-display text-[#071A4A]">
@@ -1260,7 +1289,7 @@ export default function App() {
                       onChange={(e) => setCustomName(e.target.value)}
                       placeholder="e.g. Rahul Sharma"
                       required
-                      className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-slate-200 rounded-xl text-sm text-[#0B1A3C] placeholder-slate-400 focus:outline-none focus:border-[#0B358D]"
+                      className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-slate-200 rounded-xl text-sm text-[#0B1A3C] placeholder-slate-400 focus:outline-none focus:border-[#0B358D] focus:ring-2 focus:ring-[#0B358D]/15 focus:bg-white transition-all"
                     />
                   </div>
 
@@ -1275,7 +1304,7 @@ export default function App() {
                       onChange={(e) => setCustomPhone(e.target.value)}
                       placeholder="e.g. 9876543210"
                       required
-                      className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-slate-200 rounded-xl text-sm text-[#0B1A3C] placeholder-slate-400 focus:outline-none focus:border-[#0B358D]"
+                      className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-slate-200 rounded-xl text-sm text-[#0B1A3C] placeholder-slate-400 focus:outline-none focus:border-[#0B358D] focus:ring-2 focus:ring-[#0B358D]/15 focus:bg-white transition-all"
                     />
                   </div>
                 </div>
@@ -1288,7 +1317,7 @@ export default function App() {
                     id="quote-service"
                     value={customService}
                     onChange={(e) => setCustomService(e.target.value)}
-                    className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-slate-200 rounded-xl text-sm text-[#0B1A3C] focus:outline-none focus:border-[#0B358D]"
+                    className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-slate-200 rounded-xl text-sm text-[#0B1A3C] focus:outline-none focus:border-[#0B358D] focus:ring-2 focus:ring-[#0B358D]/15 focus:bg-white transition-all"
                   >
                     {SERVICES.map((s) => (
                       <option key={s.id} value={s.title}>
@@ -1308,7 +1337,7 @@ export default function App() {
                     value={customNotes}
                     onChange={(e) => setCustomNotes(e.target.value)}
                     placeholder="e.g. Need GST registration for new firm, or 1000 matte visiting cards..."
-                    className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-slate-200 rounded-xl text-sm text-[#0B1A3C] placeholder-slate-400 focus:outline-none focus:border-[#0B358D]"
+                    className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-slate-200 rounded-xl text-sm text-[#0B1A3C] placeholder-slate-400 focus:outline-none focus:border-[#0B358D] focus:ring-2 focus:ring-[#0B358D]/15 focus:bg-white transition-all"
                   />
                 </div>
 

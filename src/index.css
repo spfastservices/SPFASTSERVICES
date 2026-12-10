@@ -25,40 +25,81 @@
   }
 }
 
-/* Royal Navy Hero Surface */
+/* Deep Royal Navy Hero Surface with subtle architectural grid & warm rim lighting */
 .hero-navy-surface {
-  background: radial-gradient(circle at 75% 35%, rgba(29, 78, 216, 0.52) 0%, rgba(7, 26, 74, 0.96) 52%, #041133 100%);
+  background-color: #041133;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 78% 35%, rgba(37, 99, 235, 0.38) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 45% at 15% 20%, rgba(250, 204, 21, 0.14) 0%, transparent 65%),
+    linear-gradient(160deg, #061844 0%, #092363 48%, #04102E 100%);
 }
 
-/* Crisp White Service Card */
+.hero-subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Premium Gold CTA Button */
+.btn-gold-premium {
+  background: linear-gradient(135deg, #FDE047 0%, #FACC15 45%, #EAB308 100%);
+  box-shadow:
+    0 8px 20px -6px rgba(234, 179, 8, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              filter 180ms ease;
+}
+
+.btn-gold-premium:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+  box-shadow:
+    0 12px 26px -6px rgba(234, 179, 8, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.btn-gold-premium:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Luxury White Service Card */
 .service-card-white {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 4px 14px -4px rgba(11, 26, 60, 0.08);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FCFDFE 100%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    0 1px 2px rgba(7, 26, 74, 0.04),
+    0 8px 20px -10px rgba(7, 26, 74, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
   transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
               border-color 200ms ease;
 }
 
 .service-card-white:hover {
-  transform: translateY(-3px);
-  border-color: #f59e0b;
-  box-shadow: 0 14px 28px -8px rgba(7, 26, 74, 0.16), 0 0 0 1px rgba(245, 158, 11, 0.35);
+  transform: translateY(-4px);
+  border-color: rgba(234, 179, 8, 0.7);
+  box-shadow:
+    0 18px 34px -12px rgba(7, 26, 74, 0.18),
+    0 0 0 1px rgba(234, 179, 8, 0.3);
 }
 
 /* Navy Hexagonal Ribbon Header for "Our Services" */
 .ribbon-navy-badge {
-  background: linear-gradient(135deg, #071b4d 0%, #0b2b78 50%, #06153d 100%);
-  clip-path: polygon(6% 0%, 94% 0%, 100% 50%, 94% 100%, 6% 100%, 0% 50%);
+  background: linear-gradient(135deg, #071B4D 0%, #0D328C 50%, #06153D 100%);
+  clip-path: polygon(5% 0%, 95% 0%, 100% 50%, 95% 100%, 5% 100%, 0% 50%);
+  box-shadow: 0 12px 24px -8px rgba(7, 26, 74, 0.45);
 }
 
-/* Gold Gradient Panel */
+/* Metallic Gold Panel */
 .gold-panel-gradient {
-  background: linear-gradient(135deg, #fde047 0%, #facc15 48%, #eab308 100%);
+  background: linear-gradient(145deg, #FEF08A 0%, #FACC15 45%, #EAB308 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .service-card-white,
+  .btn-gold-premium,
   .transition-transform {
     transition: none !important;
   }
