@@ -4,6 +4,9 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import heroLaptopFast from './assets/hero_laptop_fast.webp?inline';
+import aboutHandshakeFast from './assets/about_handshake_fast.webp?inline';
+import ctaMegaphoneFast from './assets/cta_megaphone_fast.webp?inline';
 import cardFrontFast from './assets/card_front_fast.webp?inline';
 import cardBackFast from './assets/card_back_fast.webp?inline';
 import {
@@ -26,13 +29,11 @@ import {
   ShieldCheck,
   Headphones,
   Award,
-  Infinity as InfinityIcon,
   Search,
   CheckCircle,
   Copy,
   ChevronRight,
   X,
-  Sparkles,
   MapPin,
   Send,
   Eye,
@@ -45,7 +46,13 @@ import {
   Star,
   Check,
   Zap,
-  ArrowRight
+  ArrowRight,
+  Menu,
+  Home,
+  LayoutGrid,
+  Info,
+  Smartphone,
+  Users
 } from 'lucide-react';
 
 interface ServiceItem {
@@ -54,15 +61,284 @@ interface ServiceItem {
   subtitle: string;
   hindi?: string;
   category: 'web' | 'print' | 'gov' | 'wedding';
-  gradient: string;
-  borderColor: string;
-  accentColor: string;
-  iconBg: string;
+  iconAccent: string;
   icon: React.ReactNode;
   turnaround: string;
   highlights: string[];
   defaultMessage: string;
 }
+
+const PHONE_NUMBER = '7089900654';
+const WHATSAPP_NUMBER = '917089900654';
+const EMAIL_ADDRESS = 'spfastservices@gmail.com';
+
+const SERVICES: ServiceItem[] = [
+  {
+    id: 'website-design',
+    title: 'Website Designing & Development',
+    subtitle: 'Business | Personal | E-Commerce',
+    category: 'web',
+    iconAccent: 'bg-[#EEF4FF] text-[#0B358D]',
+    icon: <Globe className="w-6 h-6" />,
+    turnaround: '2–4 Days Delivery',
+    highlights: [
+      'Responsive Mobile & Desktop Layouts',
+      'Fast Loading & SEO-Ready Structure',
+      'Domain, SSL & Hosting Setup Support',
+      'WhatsApp Order & Payment Integration'
+    ],
+    defaultMessage:
+      'Hello SP Fast Services, I want to inquire about Website Designing & Development.'
+  },
+  {
+    id: 'visiting-cards',
+    title: 'Visiting Cards',
+    subtitle: 'Premium Design & Printing',
+    category: 'print',
+    iconAccent: 'bg-[#EEF4FF] text-[#0B358D]',
+    icon: <CreditCard className="w-6 h-6" />,
+    turnaround: '24–48 Hours + Courier',
+    highlights: [
+      'Matte, Gloss, Velvet & Textured Stock',
+      'Spot UV & Gold Foil Stamping Options',
+      'Custom Corporate Brand Layouts',
+      'Pan-India Doorstep Courier Delivery'
+    ],
+    defaultMessage: 'Hello SP Fast Services, I want to inquire about Visiting Cards.'
+  },
+  {
+    id: 'banner-designing',
+    title: 'Banner Designing',
+    subtitle: 'Social Media | Flex Hoarding | Prints',
+    category: 'print',
+    iconAccent: 'bg-[#EEF4FF] text-[#0B358D]',
+    icon: <ImageIcon className="w-6 h-6" />,
+    turnaround: 'Same Day / 24 Hours',
+    highlights: [
+      'High-Resolution Flex & Hoarding Print Files',
+      'Shopfront, Standee & Rollup Displays',
+      'Festival & Promotional Social Graphics',
+      'Print-Ready CorelDRAW / PDF Exports'
+    ],
+    defaultMessage: 'Hello SP Fast Services, I want to inquire about Banner Designing.'
+  },
+  {
+    id: 'wedding-links',
+    title: 'Wedding Links',
+    subtitle: 'Create & Share Your Wedding Link',
+    category: 'wedding',
+    iconAccent: 'bg-[#FEF6E6] text-[#B45309]',
+    icon: <Heart className="w-6 h-6" />,
+    turnaround: 'Same Day Delivery',
+    highlights: [
+      'Interactive Couple Microsite & Link',
+      'Google Maps Venue Pin & RSVP Form',
+      'Ceremony Schedule & Photo Gallery',
+      'Instant 1-Tap WhatsApp Sharing'
+    ],
+    defaultMessage: 'Hello SP Fast Services, I want to inquire about Wedding Links.'
+  },
+  {
+    id: 'wedding-invitation-links',
+    title: 'Wedding Invitation Links',
+    subtitle: 'Digital | Beautiful | Unique',
+    category: 'wedding',
+    iconAccent: 'bg-[#EEF4FF] text-[#0B358D]',
+    icon: <Mail className="w-6 h-6" />,
+    turnaround: '12–24 Hours',
+    highlights: [
+      'Animated Digital Video & PDF Invites',
+      'Custom Background Music & Shlokas',
+      'Event Countdown Timer',
+      'Eco-Friendly & Easy Guest Forwarding'
+    ],
+    defaultMessage:
+      'Hello SP Fast Services, I want to inquire about Wedding Invitation Links.'
+  },
+  {
+    id: 'digital-cards',
+    title: 'Digital Cards',
+    subtitle: 'Smart E-Card | Clickable Links',
+    hindi: 'डिजिटल कार्ड',
+    category: 'web',
+    iconAccent: 'bg-[#EEF4FF] text-[#0B358D]',
+    icon: <Smartphone className="w-6 h-6" />,
+    turnaround: 'Same Day Delivery',
+    highlights: [
+      '1-Tap Call, WhatsApp & Email Buttons',
+      'Embedded Google Maps & Social Links',
+      'Interactive Product & Service Catalog',
+      'Unlimited Sharing with QR Code'
+    ],
+    defaultMessage: 'Hello SP Fast Services, I want to inquire about Digital Cards.'
+  },
+  {
+    id: 'gst-registration',
+    title: 'GST Registration',
+    subtitle: 'New Filing & Tax Compliance',
+    hindi: 'जी.एस.टी. रजिस्ट्रेशन',
+    category: 'gov',
+    iconAccent: 'bg-[#EEF4FF] text-[#0B358D]',
+    icon: <FileCheck2 className="w-6 h-6" />,
+    turnaround: '2–3 Working Days',
+    highlights: [
+      'New GST Application & ARN Tracking',
+      'Document Verification Before Submission',
+      'Monthly & Quarterly Return Guidance',
+      'Support for Proprietors, Firms & Companies'
+    ],
+    defaultMessage: 'Hello SP Fast Services, I want to inquire about GST Registration.'
+  },
+  {
+    id: 'tin-registration',
+    title: 'TIN Registration',
+    subtitle: 'Tax Identification Number',
+    hindi: 'टिन रजिस्ट्रेशन',
+    category: 'gov',
+    iconAccent: 'bg-[#EEF4FF] text-[#0B358D]',
+    icon: <FileText className="w-6 h-6" />,
+    turnaround: '1–2 Working Days',
+    highlights: [
+      'Tax Identification Number Processing',
+      'Government Portal Verification Support',
+      'Error-Free Document Preparation',
+      'Digital Certificate Delivery'
+    ],
+    defaultMessage: 'Hello SP Fast Services, I want to inquire about TIN Registration.'
+  },
+  {
+    id: 'tds-filing',
+    title: 'TDS Filing',
+    subtitle: 'Quarterly | Annual Filing',
+    category: 'gov',
+    iconAccent: 'bg-[#EEF4FF] text-[#0B358D]',
+    icon: <Calculator className="w-6 h-6" />,
+    turnaround: 'Same / Next Day Filing',
+    highlights: [
+      '24Q, 26Q & 27Q Quarterly Statements',
+      'Form 16 & Form 16A Generation',
+      'Challan Reconciliation & Audit Check',
+      'Late Fee & Notice Prevention Support'
+    ],
+    defaultMessage: 'Hello SP Fast Services, I want to inquire about TDS Filing.'
+  },
+  {
+    id: 'pan-card-services',
+    title: 'Pan Card Services',
+    subtitle: 'New | Correction | Reprint',
+    category: 'gov',
+    iconAccent: 'bg-[#EEF4FF] text-[#0B358D]',
+    icon: <IdCard className="w-6 h-6" />,
+    turnaround: 'e-PAN in 24–48 Hours',
+    highlights: [
+      'New PAN Application & e-PAN',
+      'Name, Father Name & DOB Correction',
+      'Damaged / Lost PVC Card Reprint',
+      'Minor to Major PAN Update'
+    ],
+    defaultMessage: 'Hello SP Fast Services, I want to inquire about Pan Card Services.'
+  },
+  {
+    id: 'document-services',
+    title: 'Document Services',
+    subtitle: 'All Types of Documents & Attestation',
+    category: 'gov',
+    iconAccent: 'bg-[#FEF6E6] text-[#B45309]',
+    icon: <FileSpreadsheet className="w-6 h-6" />,
+    turnaround: 'Same / Next Day',
+    highlights: [
+      'Affidavit & Notary Draft Preparation',
+      'Name Correction & Gazette Guidance',
+      'Certificate Attestation Support',
+      'Online Form Filling & Applications'
+    ],
+    defaultMessage: 'Hello SP Fast Services, I want to inquire about Document Services.'
+  },
+  {
+    id: 'printing-scanning',
+    title: 'Printing & Scanning',
+    subtitle: 'Color | B/W | Digital Printouts',
+    category: 'print',
+    iconAccent: 'bg-[#EEF4FF] text-[#0B358D]',
+    icon: <Printer className="w-6 h-6" />,
+    turnaround: 'Instant / Same Day',
+    highlights: [
+      'Sharp Laser Color & B/W Prints',
+      'High-DPI Document & Photo Scanning',
+      'Spiral, Wiro & Hard Book Binding',
+      'Project Reports, Brochures & Flyers'
+    ],
+    defaultMessage: 'Hello SP Fast Services, I want to inquire about Printing & Scanning.'
+  },
+  {
+    id: 'photo-editing',
+    title: 'Photo Editing',
+    subtitle: 'Enhance | Retouch Designs',
+    category: 'print',
+    iconAccent: 'bg-[#EEF4FF] text-[#0B358D]',
+    icon: <Wand2 className="w-6 h-6" />,
+    turnaround: '2–6 Hours',
+    highlights: [
+      'Clean Background Removal & Replacement',
+      'Old Photo Restoration & Colorization',
+      'Portrait Retouching & Color Correction',
+      'E-Commerce Product Listing Edits'
+    ],
+    defaultMessage: 'Hello SP Fast Services, I want to inquire about Photo Editing.'
+  },
+  {
+    id: 'logo-designing',
+    title: 'Logo Designing',
+    subtitle: 'Business | Brand | Social Media',
+    category: 'web',
+    iconAccent: 'bg-[#FEF6E6] text-[#B45309]',
+    icon: <PenTool className="w-6 h-6" />,
+    turnaround: '24–48 Hours',
+    highlights: [
+      '100% Original Vector Master Files',
+      'Multiple Brand Concepts Included',
+      'Transparent PNG, SVG & Print PDF',
+      'Social Profile & Watermark Variants'
+    ],
+    defaultMessage: 'Hello SP Fast Services, I want to inquire about Logo Designing.'
+  },
+  {
+    id: 'social-media-designs',
+    title: 'Social Media Designs',
+    subtitle: 'Post | Banner | Reel Cover & More',
+    category: 'web',
+    iconAccent: 'bg-[#EEF4FF] text-[#0B358D]',
+    icon: <Instagram className="w-6 h-6" />,
+    turnaround: 'Same Day Delivery',
+    highlights: [
+      'Instagram Posts, Carousels & Reel Covers',
+      'YouTube Thumbnails & Channel Banners',
+      'Facebook Ad Creatives & Page Covers',
+      'Branded Festival Greeting Templates'
+    ],
+    defaultMessage:
+      'Hello SP Fast Services, I want to inquire about Social Media Designs.'
+  }
+];
+
+const FAQS = [
+  {
+    q: 'How fast do you deliver digital services like PAN Card, GST, Websites, and Wedding Links?',
+    a: 'Most digital requests—such as PAN Card updates, Digital Wedding Links, Logos, and Social Media creatives—are completed within 24 to 48 hours. Complete custom websites typically launch in 2 to 4 days.'
+  },
+  {
+    q: 'Do you ship printed Visiting Cards and Banners across India?',
+    a: 'Yes. We offer Pan-India courier delivery across all 28 states and 8 union territories. Digital proofs are shared on WhatsApp for your approval before printing.'
+  },
+  {
+    q: 'What documents are needed for GST Registration or PAN Card services?',
+    a: 'For GST: PAN Card, Aadhaar Card, business address proof, and bank details. For PAN Card: Aadhaar Card linked with an active mobile number. Message us on WhatsApp and we guide you step-by-step.'
+  },
+  {
+    q: 'How do payments and pricing work?',
+    a: 'We share a clear upfront quote on WhatsApp before starting any work—no hidden fees. Payments are accepted via UPI (Google Pay, PhonePe, Paytm), Net Banking, and Bank Transfer.'
+  }
+];
 
 export default function App() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -72,1158 +348,1031 @@ export default function App() {
   const [cardFlipSide, setCardFlipSide] = useState<'front' | 'back'>('front');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isChatWidgetOpen, setIsChatWidgetOpen] = useState<boolean>(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [activeNav, setActiveNav] = useState<string>('home');
 
-  // Form states
+  // Quote Form state
   const [customName, setCustomName] = useState('');
   const [customPhone, setCustomPhone] = useState('');
-  const [customService, setCustomService] = useState('Website Designing & Development');
+  const [customService, setCustomService] = useState(SERVICES[0].title);
   const [customNotes, setCustomNotes] = useState('');
+  const [formError, setFormError] = useState<string | null>(null);
   const [formSent, setFormSent] = useState(false);
 
-  const phoneNumber = '7089900654';
-  const whatsappNumber = '917089900654';
-  const emailAddress = 'spfastservices@gmail.com';
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveServiceModal(null);
+        setShowCardModal(false);
+        setMobileMenuOpen(false);
+        setIsChatWidgetOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 3000);
+    setTimeout(() => setToastMessage(null), 2800);
   };
 
-  const services: ServiceItem[] = [
-    {
-      id: 'website-design',
-      title: 'Website Designing & Development',
-      subtitle: 'Business | Personal | E-Commerce',
-      category: 'web',
-      gradient: 'from-[#0091ff] via-[#006bd6] to-[#004fcf]',
-      borderColor: 'border-blue-400/50',
-      accentColor: '#0091ff',
-      iconBg: 'bg-white/20',
-      icon: <Globe className="w-8 h-8 text-white" />,
-      turnaround: '2-4 Days Delivery',
-      highlights: ['Responsive Mobile & Tablet Design', 'High Speed & SEO Optimized', 'Free Domain & Hosting Setup Guidance', 'Payment Gateway & WhatsApp Order Integration'],
-      defaultMessage: 'Hello SP Fast Services, I want to inquire about Website Designing & Development (Business/Personal/E-Commerce).'
-    },
-    {
-      id: 'visiting-cards',
-      title: 'Visiting Cards',
-      subtitle: 'Premium Design & Printing',
-      category: 'print',
-      gradient: 'from-[#8b5cf6] via-[#7c3aed] to-[#581c87]',
-      borderColor: 'border-purple-400/50',
-      accentColor: '#8b5cf6',
-      iconBg: 'bg-white/20',
-      icon: <CreditCard className="w-8 h-8 text-white" />,
-      turnaround: '24-48 Hours + Courier',
-      highlights: ['Matte, Gloss, Velvet, Texture Options', 'Spot UV & Gold / Silver Foil Stamping', 'Unique Custom Corporate Layouts', 'Doorstep Pan-India Courier Delivery'],
-      defaultMessage: 'Hello SP Fast Services, I want to inquire about Visiting Cards (Premium Design & Printing).'
-    },
-    {
-      id: 'banner-designing',
-      title: 'Banner Designing',
-      subtitle: 'Social Media | Flex Hoarding | Prints',
-      category: 'print',
-      gradient: 'from-[#ec4899] via-[#db2777] to-[#9d174d]',
-      borderColor: 'border-pink-400/50',
-      accentColor: '#ec4899',
-      iconBg: 'bg-white/20',
-      icon: <ImageIcon className="w-8 h-8 text-white" />,
-      turnaround: 'Same Day / 24 Hours',
-      highlights: ['High-Resolution Flex & Hoarding Print Files', 'Shopfront, Rollup & Standee Displays', 'Festival & Promotional Social Media Creatives', 'Ready-to-print vector formats'],
-      defaultMessage: 'Hello SP Fast Services, I want to inquire about Banner Designing (Social Media | Flex Hoarding | Prints).'
-    },
-    {
-      id: 'wedding-links',
-      title: 'Wedding Links',
-      subtitle: 'Create & Share Your Wedding Link',
-      category: 'wedding',
-      gradient: 'from-[#f97316] via-[#ea580c] to-[#c2410c]',
-      borderColor: 'border-orange-400/50',
-      accentColor: '#f97316',
-      iconBg: 'bg-white/20',
-      icon: <Heart className="w-8 h-8 text-white" />,
-      turnaround: 'Same Day Delivery',
-      highlights: ['Interactive Couple Website / Link', 'Google Maps Venue Navigation & RSVP', 'Full Event Schedule with Music', 'Easy WhatsApp & Instagram 1-Click Sharing'],
-      defaultMessage: 'Hello SP Fast Services, I want to inquire about Wedding Links (Create & Share Your Wedding Link).'
-    },
-    {
-      id: 'wedding-invitation-links',
-      title: 'Wedding Invitation Links',
-      subtitle: 'Digital | Beautiful | Unique',
-      category: 'wedding',
-      gradient: 'from-[#06b6d4] via-[#0891b2] to-[#0e7490]',
-      borderColor: 'border-cyan-400/50',
-      accentColor: '#06b6d4',
-      iconBg: 'bg-white/20',
-      icon: <Mail className="w-8 h-8 text-white" />,
-      turnaround: '12-24 Hours',
-      highlights: ['Animated Digital Video / PDF Invitations', 'Custom Background Music & Traditional Shlokas', 'Countdown Timer to Muhurat', 'Eco-friendly, Modern & Memorable'],
-      defaultMessage: 'Hello SP Fast Services, I want to inquire about Wedding Invitation Links (Digital | Beautiful | Unique).'
-    },
-    {
-      id: 'gst-registration',
-      title: 'GST Registration',
-      subtitle: 'New Filing & Compliances',
-      hindi: 'जी.एस.टी. रजिस्ट्रेशन',
-      category: 'gov',
-      gradient: 'from-[#16a34a] via-[#15803d] to-[#14532d]',
-      borderColor: 'border-emerald-400/50',
-      accentColor: '#16a34a',
-      iconBg: 'bg-white/20',
-      icon: <FileCheck2 className="w-8 h-8 text-white" />,
-      turnaround: '2-3 Working Days',
-      highlights: ['Complete New GST Application & ARN Tracking', 'Proper Business Verification Assistance', 'Monthly / Quarterly Return Guidance', 'PAN India Support for Proprietors & Companies'],
-      defaultMessage: 'Hello SP Fast Services, I want to inquire about GST Registration (जी.एस.टी. रजिस्ट्रेशन).'
-    },
-    {
-      id: 'tin-registration',
-      title: 'TIN Registration',
-      subtitle: 'Tax Identification Number',
-      hindi: 'टिन रजिस्ट्रेशन',
-      category: 'gov',
-      gradient: 'from-[#dc2626] via-[#b91c1c] to-[#7f1d1d]',
-      borderColor: 'border-red-400/50',
-      accentColor: '#dc2626',
-      iconBg: 'bg-white/20',
-      icon: <FileText className="w-8 h-8 text-white" />,
-      turnaround: '1-2 Working Days',
-      highlights: ['Tax Identification Number Process', 'Fast Govt Portal Verification', 'Document Checking & Zero-Error Submission', 'Official Certificate Delivery'],
-      defaultMessage: 'Hello SP Fast Services, I want to inquire about TIN Registration (टिन रजिस्ट्रेशन).'
-    },
-    {
-      id: 'tds-filing',
-      title: 'TDS Filing',
-      subtitle: 'Quarterly | Annual Filing',
-      category: 'gov',
-      gradient: 'from-[#0284c7] via-[#0369a1] to-[#075985]',
-      borderColor: 'border-sky-400/50',
-      accentColor: '#0284c7',
-      iconBg: 'bg-white/20',
-      icon: <Calculator className="w-8 h-8 text-white" />,
-      turnaround: 'Fast Accurate Filing',
-      highlights: ['24Q, 26Q & 27Q Quarterly Compliance', 'Form 16 & Form 16A Generation', 'Challan Matching & Interest Calculation', 'Penalty & Notice Prevention Support'],
-      defaultMessage: 'Hello SP Fast Services, I want to inquire about TDS Filing (Quarterly | Annual Filing).'
-    },
-    {
-      id: 'pan-card-services',
-      title: 'Pan Card Services',
-      subtitle: 'New | Correction | Reprint',
-      category: 'gov',
-      gradient: 'from-[#6366f1] via-[#4f46e5] to-[#3730a3]',
-      borderColor: 'border-indigo-400/50',
-      accentColor: '#6366f1',
-      iconBg: 'bg-white/20',
-      icon: <IdCard className="w-8 h-8 text-white" />,
-      turnaround: 'e-PAN in 24-48 Hours',
-      highlights: ['Instant e-PAN via Aadhaar OTP', 'Name, Father Name & DOB Correction', 'Physical PVC Card Sent to Postal Address', 'Minor to Major PAN Upgradation'],
-      defaultMessage: 'Hello SP Fast Services, I want to inquire about Pan Card Services (New | Correction | Reprint).'
-    },
-    {
-      id: 'document-services',
-      title: 'Document Services',
-      subtitle: 'All Types of Documents & Attestation',
-      category: 'gov',
-      gradient: 'from-[#f59e0b] via-[#d97706] to-[#92400e]',
-      borderColor: 'border-amber-400/50',
-      accentColor: '#f59e0b',
-      iconBg: 'bg-white/20',
-      icon: <FileSpreadsheet className="w-8 h-8 text-white" />,
-      turnaround: 'Same Day / Next Day',
-      highlights: ['Affidavit & Notary Draft Preparation', 'Name Correction & Gazette Notification', 'Certificate Attestation Assistance', 'Govt Schemes & Citizen Forms Filling'],
-      defaultMessage: 'Hello SP Fast Services, I want to inquire about Document Services (All Types of Documents & Attestation).'
-    },
-    {
-      id: 'printing-scanning',
-      title: 'Printing & Scanning',
-      subtitle: 'Color | B/W | Digital Printouts',
-      category: 'print',
-      gradient: 'from-[#0ea5e9] via-[#0284c7] to-[#0369a1]',
-      borderColor: 'border-cyan-400/50',
-      accentColor: '#0ea5e9',
-      iconBg: 'bg-white/20',
-      icon: <Printer className="w-8 h-8 text-white" />,
-      turnaround: 'Instant / Same Day',
-      highlights: ['Ultra-Sharp Laser Color & B/W Prints', 'High Resolution Document & Photo Scanning', 'Spiral, Wiro & Hard Book Binding', 'Project Reports, Brochures & Catalogs'],
-      defaultMessage: 'Hello SP Fast Services, I want to inquire about Printing & Scanning (Color | B/W | Digital Printouts).'
-    },
-    {
-      id: 'photo-editing',
-      title: 'Photo Editing',
-      subtitle: 'Enhance | Retouch Designs',
-      category: 'print',
-      gradient: 'from-[#f43f5e] via-[#e11d48] to-[#9f1239]',
-      borderColor: 'border-rose-400/50',
-      accentColor: '#f43f5e',
-      iconBg: 'bg-white/20',
-      icon: <Wand2 className="w-8 h-8 text-white" />,
-      turnaround: 'Within 2-6 Hours',
-      highlights: ['Background Removal & White Canvas', 'Old Damaged Photo Colorization & Restoration', 'Portrait Beauty Retouching & Color Grading', 'Amazon / Flipkart Product Photoshoot Editing'],
-      defaultMessage: 'Hello SP Fast Services, I want to inquire about Photo Editing (Enhance | Retouch Designs).'
-    },
-    {
-      id: 'logo-designing',
-      title: 'Logo Designing',
-      subtitle: 'Business | Brand | Social Media',
-      category: 'web',
-      gradient: 'from-[#8b5cf6] via-[#7c3aed] to-[#4c1d95]',
-      borderColor: 'border-purple-400/50',
-      accentColor: '#8b5cf6',
-      iconBg: 'bg-white/20',
-      icon: <PenTool className="w-8 h-8 text-white" />,
-      turnaround: '24-48 Hours',
-      highlights: ['100% Original Vector Master Files (AI/EPS/PNG/SVG)', 'Multiple Creative Concepts to Choose From', 'Full Commercial Ownership & Copyright', 'Social Media DP & Watermark Formats Included'],
-      defaultMessage: 'Hello SP Fast Services, I want to inquire about Logo Designing (Business | Brand | Social Media).'
-    },
-    {
-      id: 'social-media-designs',
-      title: 'Social Media Designs',
-      subtitle: 'Post | Banner | Reel Cover & More',
-      category: 'web',
-      gradient: 'from-[#0d9488] via-[#0f766e] to-[#134e4a]',
-      borderColor: 'border-teal-400/50',
-      accentColor: '#0d9488',
-      iconBg: 'bg-white/20',
-      icon: (
-        <div className="flex items-center gap-1.5">
-          <Instagram className="w-4 h-4 text-pink-300" />
-          <Facebook className="w-4 h-4 text-blue-300" />
-          <Youtube className="w-4 h-4 text-red-400" />
-        </div>
-      ),
-      turnaround: 'Fast Same-Day Delivery',
-      highlights: ['Instagram Carousels & High-Converting Posts', 'Eye-Catching YouTube Video Thumbnails', 'Facebook Ad Banners & Business Page Covers', 'Festival Greeting Creatives with Your Brand Logo'],
-      defaultMessage: 'Hello SP Fast Services, I want to inquire about Social Media Designs (Post | Banner | Reel Cover & More).'
-    }
-  ];
-
-  const filteredServices = services.filter((srv) => {
+  const filteredServices = SERVICES.filter((srv) => {
     const matchesCat = selectedCategory === 'all' || srv.category === selectedCategory;
+    const q = searchQuery.trim().toLowerCase();
     const matchesSearch =
-      srv.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      srv.subtitle.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (srv.hindi && srv.hindi.toLowerCase().includes(searchQuery.toLowerCase()));
+      !q ||
+      srv.title.toLowerCase().includes(q) ||
+      srv.subtitle.toLowerCase().includes(q) ||
+      (srv.hindi && srv.hindi.toLowerCase().includes(q));
     return matchesCat && matchesSearch;
   });
 
   const handleOpenWhatsApp = (message: string) => {
     const encoded = encodeURIComponent(message);
-    const url = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encoded}`;
+    const url = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encoded}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   const handleCopy = (text: string, label: string) => {
     navigator.clipboard.writeText(text);
-    showToast(`✓ Copied ${label} to clipboard!`);
+    showToast(`Copied ${label} to clipboard`);
   };
 
   const handleCustomFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const fullMsg = `Hello SP Fast Services,\n\nI have a new service inquiry:\n• Name: ${customName || 'Customer'}\n• Phone: ${customPhone || 'Not provided'}\n• Service: ${customService}\n• Details: ${customNotes || 'Looking for pricing and process details'}`;
+    setFormError(null);
+    const cleanedPhone = customPhone.replace(/\D/g, '');
+    if (!customName.trim()) {
+      setFormError('Please enter your full name.');
+      return;
+    }
+    if (cleanedPhone.length < 10) {
+      setFormError('Please enter a valid 10-digit WhatsApp or phone number.');
+      return;
+    }
+
+    const fullMsg = `Hello SP Fast Services,\n\nNew Service Inquiry:\n- Name: ${customName.trim()}\n- Phone: ${customPhone.trim()}\n- Service: ${customService}\n- Details: ${customNotes.trim() || 'Looking for pricing and timeline details'}`;
     handleOpenWhatsApp(fullMsg);
     setFormSent(true);
-    showToast('🚀 Opening WhatsApp with your message...');
-    setTimeout(() => setFormSent(false), 5000);
+    showToast('Opening WhatsApp with your request');
+    setTimeout(() => setFormSent(false), 4500);
   };
 
-  const faqs = [
-    {
-      q: 'How fast do you deliver digital services (Pan Card, GST, Website, Wedding Links)?',
-      a: 'Most digital documents and invitations (PAN correction, Wedding links, social media graphics) are completed within 24 to 48 hours. Websites are typically delivered in 2 to 4 days with full revisions.'
-    },
-    {
-      q: 'Do you deliver physical visiting cards and prints across India?',
-      a: 'Yes! We print premium visiting cards (Matte, Gloss, Velvet, Gold Foil) and ship them securely via tracked courier to any pin code across all 28 states and 8 union territories in India.'
-    },
-    {
-      q: 'What documents are required for GST Registration or PAN Card?',
-      a: 'For GST: PAN card, Aadhaar card, business address proof (electricity bill/rent agreement), and bank statement. For PAN: Aadhaar card with active mobile number for instant verification. Send us a quick WhatsApp and we guide you step-by-step!'
-    },
-    {
-      q: 'How does payment work for online services?',
-      a: 'We accept all secure online payment modes including UPI (Google Pay, PhonePe, Paytm), Net Banking, and Bank Transfer. We provide transparent upfront quotes with zero hidden charges.'
+  const scrollToSection = (id: string, navKey: string) => {
+    setActiveNav(navKey);
+    setMobileMenuOpen(false);
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
     }
-  ];
+  };
 
   return (
-    <div className="min-h-screen bg-[#050b18] text-slate-100 font-body relative overflow-x-hidden selection:bg-amber-400 selection:text-slate-950">
-      
-      {/* Background Luxury Ambient Lighting */}
-      <div className="fixed top-0 left-1/4 w-[750px] h-[750px] bg-blue-600/10 rounded-full blur-[170px] pointer-events-none -z-10" />
-      <div className="fixed top-1/2 right-0 w-[650px] h-[650px] bg-amber-500/10 rounded-full blur-[180px] pointer-events-none -z-10" />
-      <div className="fixed bottom-0 left-0 w-[600px] h-[600px] bg-purple-600/10 rounded-full blur-[160px] pointer-events-none -z-10" />
+    <div className="min-h-screen bg-[#F4F7FC] text-[#0B1A3C] font-body relative overflow-x-hidden pb-16 md:pb-0">
+      {/* TOP UTILITY STRIP */}
+      <div className="bg-[#05112E] text-slate-200 text-xs border-b border-blue-900/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <a
+              href={`tel:+91${PHONE_NUMBER}`}
+              className="flex items-center gap-1.5 hover:text-amber-300 transition-colors whitespace-nowrap font-medium tabular-nums"
+            >
+              <Phone className="w-3.5 h-3.5 text-amber-400" />
+              <span>{PHONE_NUMBER}</span>
+            </a>
+            <span className="text-blue-700 hidden sm:inline" aria-hidden="true">|</span>
+            <a
+              href={`mailto:${EMAIL_ADDRESS}`}
+              className="flex items-center gap-1.5 hover:text-amber-300 transition-colors whitespace-nowrap"
+            >
+              <Mail className="w-3.5 h-3.5 text-amber-400" />
+              <span>{EMAIL_ADDRESS}</span>
+            </a>
+            <span className="text-blue-700 hidden md:inline" aria-hidden="true">|</span>
+            <span className="hidden md:inline-flex items-center gap-1.5 text-slate-300 whitespace-nowrap">
+              <MapPin className="w-3.5 h-3.5 text-amber-400" />
+              <span>Pan India Service</span>
+            </span>
+          </div>
 
-      {/* TOP HEADER / APP BAR */}
-      <header className="sticky top-0 z-40 bg-[#060c1d]/90 backdrop-blur-xl border-b border-blue-900/60 shadow-2xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 flex items-center justify-between gap-4">
-          
-          {/* Brand Logo Lockup */}
-          <a href="#" className="flex items-center gap-3 sm:gap-4 group shrink-0">
-            {/* 3D SP Crown Badge */}
-            <div className="relative flex items-center justify-center">
-              {/* Crown Icon */}
-              <div className="absolute -top-4 -left-1 sm:-top-4 sm:left-1 text-amber-400 drop-shadow-[0_2px_12px_rgba(251,191,36,0.9)] animate-pulse">
-                <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z" />
-                </svg>
-              </div>
+          <div className="hidden sm:flex items-center gap-3 text-slate-300">
+            <button
+              type="button"
+              onClick={() => handleOpenWhatsApp('Hello SP Fast Services, I want to inquire about your services.')}
+              className="hover:text-emerald-400 transition-colors flex items-center gap-1 whitespace-nowrap cursor-pointer"
+              aria-label="WhatsApp Support"
+            >
+              <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
+              <span>WhatsApp Desk</span>
+            </button>
+          </div>
+        </div>
+      </div>
 
-              {/* 3D SP Monogram */}
-              <div className="flex items-baseline font-black font-display text-3xl sm:text-4xl tracking-tighter leading-none pt-2">
-                <span className="text-transparent bg-clip-text bg-gradient-to-br from-cyan-200 via-sky-400 to-blue-700 drop-shadow-[0_3px_8px_rgba(0,0,0,0.9)]">
-                  S
-                </span>
-                <span className="text-transparent bg-clip-text bg-gradient-to-br from-amber-200 via-amber-400 to-yellow-600 drop-shadow-[0_3px_8px_rgba(0,0,0,0.9)] -ml-1">
-                  P
-                </span>
+      {/* CURVED WHITE HEADER (3-Zone Top Bar Contract) */}
+      <header className="md:sticky md:top-0 z-40 bg-white border-b border-slate-200/80 shadow-sm md:rounded-b-[1.75rem]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-8">
+          {/* Zone 1: Brand Wordmark */}
+          <a
+            href="#home"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection('home', 'home');
+            }}
+            className="flex items-center gap-2.5 shrink-0 whitespace-nowrap"
+          >
+            <div className="relative flex items-center justify-center pt-1.5">
+              <svg
+                className="w-5 h-5 text-amber-400 absolute -top-1.5 left-1.5 drop-shadow-sm"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z" />
+              </svg>
+              <div className="flex items-baseline font-black font-display text-2xl sm:text-3xl tracking-tighter leading-none">
+                <span className="text-[#0B57D0]">S</span>
+                <span className="text-[#EAB308] -ml-0.5">P</span>
               </div>
             </div>
-
-            {/* Title & Slogan */}
-            <div className="flex flex-col">
-              <div className="flex items-center gap-1.5">
-                <span className="font-display font-black text-lg sm:text-2xl tracking-tight text-white uppercase drop-shadow-md">
-                  FAST SERVICES
-                </span>
-              </div>
-              <span className="text-[9px] sm:text-[11px] tracking-widest text-amber-400 font-extrabold uppercase font-display border-t border-amber-400/60 pt-0.5">
-                YOUR WORK OUR PRIORITY
-              </span>
-            </div>
+            <span className="font-display font-black text-base sm:text-xl tracking-tight text-[#071A4A] uppercase whitespace-nowrap">
+              FAST SERVICES
+            </span>
           </a>
 
-          {/* Quick Actions */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            {/* View Original Card Button */}
+          {/* Zone 2: Concise Single-Line Navigation Links */}
+          <nav className="hidden lg:flex items-center gap-7 text-sm font-semibold text-[#1E293B]" aria-label="Main navigation">
+            {[
+              { id: 'home', label: 'Home' },
+              { id: 'services', label: 'Services' },
+              { id: 'about', label: 'About Us' },
+              { id: 'gallery', label: 'Gallery' },
+              { id: 'contact', label: 'Contact Us' }
+            ].map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(item.id, item.id);
+                }}
+                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors hover:text-[#0B358D] ${
+                  activeNav === item.id ? 'text-[#0B358D] font-bold' : ''
+                }`}
+              >
+                <span>{item.label}</span>
+                {activeNav === item.id && (
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#EAB308] rounded-full" />
+                )}
+              </a>
+            ))}
+          </nav>
+
+          {/* Zone 3: Single Primary CTA (Desktop) / Mobile Drawer Trigger */}
+          <div className="flex items-center gap-3 shrink-0">
             <button
-              onClick={() => setShowCardModal(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-blue-950/80 hover:bg-blue-900 border border-blue-700/60 text-xs font-semibold text-cyan-200 transition-all hover:scale-103 shadow-md"
-              title="View Original Visiting Card & Banner Assets"
+              type="button"
+              onClick={() => scrollToSection('contact', 'contact')}
+              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FACC15] to-[#EAB308] hover:from-[#FDE047] hover:to-[#FACC15] text-[#071A4A] font-display font-extrabold text-xs sm:text-sm shadow-sm transition-transform duration-150 hover:scale-[1.02] whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <Eye className="w-3.5 h-3.5 text-amber-400" />
-              <span className="hidden sm:inline">Visiting Card Asset</span>
-              <span className="sm:hidden">Card</span>
+              <span>Get Started</span>
+              <ArrowRight className="w-4 h-4" />
             </button>
 
-            {/* Direct Phone Call */}
-            <a
-              href={`tel:+91${phoneNumber}`}
-              className="flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-blue-900/60 hover:bg-blue-800 border border-blue-500/50 text-xs sm:text-sm font-bold text-white transition-all shadow-md group"
-            >
-              <div className="w-6 h-6 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center font-bold group-hover:scale-110 transition-transform">
-                <Phone className="w-3.5 h-3.5 fill-current" />
-              </div>
-              <span className="hidden lg:inline font-mono tracking-wide">7089900654</span>
-              <span className="lg:hidden">Call</span>
-            </a>
-
-            {/* Primary WhatsApp Action */}
             <button
-              onClick={() => handleOpenWhatsApp('Hello SP Fast Services, I want to inquire about your online services.')}
-              className="flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-600 hover:from-emerald-400 hover:to-green-500 text-slate-950 font-black text-xs sm:text-sm shadow-xl shadow-emerald-500/30 transition-all hover:scale-104 cursor-pointer"
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="lg:hidden p-2.5 rounded-xl bg-[#071A4A] text-white hover:bg-[#0B2B78] transition-colors cursor-pointer"
+              aria-label="Toggle navigation menu"
             >
-              <MessageCircle className="w-4 h-4 fill-current text-white" />
-              <span className="text-white">WhatsApp</span>
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
+
+        {/* Mobile Slide-Down Drawer */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-2 shadow-lg">
+            {[
+              { id: 'home', label: 'Home' },
+              { id: 'services', label: 'Services' },
+              { id: 'about', label: 'About Us' },
+              { id: 'why-us', label: 'Why Choose Us' },
+              { id: 'gallery', label: 'Visiting Card Gallery' },
+              { id: 'contact', label: 'Contact Us' }
+            ].map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(item.id, item.id);
+                }}
+                className="block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#0B1A3C] hover:bg-blue-50 hover:text-[#0B358D]"
+              >
+                {item.label}
+              </a>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                handleOpenWhatsApp('Hello SP Fast Services, I want to inquire about your services.');
+              }}
+              className="w-full mt-2 py-3 px-4 rounded-xl bg-[#16A34A] text-white font-bold text-sm flex items-center justify-center gap-2"
+            >
+              <MessageCircle className="w-4 h-4 fill-current" />
+              <span>Chat on WhatsApp</span>
+            </button>
+          </div>
+        )}
       </header>
 
-      {/* HERO SECTION */}
-      <section className="relative pt-8 pb-14 sm:pt-14 sm:pb-20 px-4 sm:px-6 lg:px-8 border-b border-blue-950">
-        <div className="max-w-7xl mx-auto">
+      {/* ROYAL NAVY HERO SECTION */}
+      <section id="home" className="hero-navy-surface text-white relative overflow-hidden pt-10 pb-20 sm:pt-14 sm:pb-24 px-4 sm:px-6 lg:px-8">
+        {/* Subtle Gold Radial Highlight */}
+        <div className="absolute -top-24 -left-24 w-96 h-96 bg-amber-400/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-[420px] h-[420px] bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            
-            {/* Left Column: Value Proposition & Taglines */}
-            <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-              
-              {/* Handwritten Brush Motto */}
-              <div className="inline-block transform -rotate-1 hover:rotate-0 transition-transform">
-                <div className="flex items-center gap-2 justify-center lg:justify-start">
-                  <span className="font-brush text-3xl sm:text-4xl lg:text-5xl text-amber-400 drop-shadow-[0_2px_12px_rgba(251,191,36,0.6)] font-bold tracking-wide">
-                    Your Work Our Priority!
-                  </span>
-                  <Sparkles className="w-5 h-5 text-amber-300 animate-spin" style={{ animationDuration: '6s' }} />
-                </div>
+            {/* Left Column: Core Proposition */}
+            <div className="lg:col-span-6 space-y-5 text-center lg:text-left">
+              <div className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-amber-300 tracking-wide">
+                <span className="w-6 h-0.5 bg-amber-400 rounded-full" aria-hidden="true" />
+                <span>Welcome to SP Fast Services</span>
               </div>
 
-              {/* Main Headline */}
-              <div className="space-y-3">
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight text-white leading-tight">
-                  All Online Services <br />
-                  <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 drop-shadow-[0_4px_20px_rgba(234,179,8,0.4)]">
-                    Under One Roof
-                    <svg
-                      className="absolute -bottom-2 left-0 w-full h-3.5 text-amber-400 opacity-90"
-                      viewBox="0 0 260 20"
-                      fill="none"
-                      preserveAspectRatio="none"
-                    >
-                      <path
-                        d="M3 14C55 4 160 18 257 6"
-                        stroke="currentColor"
-                        strokeWidth="4"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </span>
-                </h1>
-                <p className="text-sm sm:text-base lg:text-lg text-slate-300 max-w-2xl font-normal leading-relaxed">
-                  Fast, trusted & confidential government documentation, creative digital branding, 
-                  GST & PAN compliance, premium printing, and modern website development across all states of India.
-                </p>
-              </div>
-
-              {/* Pan India Badge & Features */}
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-1">
-                <div className="brush-badge-blue px-6 py-2.5 rounded-xl shadow-xl border border-sky-400/60 flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-amber-400 text-slate-900 flex items-center justify-center shadow-md">
-                    <MapPin className="w-4 h-4 fill-current text-slate-950" />
-                  </div>
-                  <div>
-                    <div className="font-display font-extrabold text-sm sm:text-base text-white tracking-wide">
-                      Pan India Service
-                    </div>
-                    <div className="text-xs font-brush text-amber-300 text-sm">
-                      Fast · Reliable · Secure
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3 bg-blue-950/70 border border-blue-800/80 rounded-xl px-4 py-2.5 backdrop-blur-md">
-                  <Zap className="w-5 h-5 text-amber-400" />
-                  <div className="text-left">
-                    <div className="text-[10px] text-slate-400 uppercase font-semibold">Speed Guarantee</div>
-                    <div className="text-xs sm:text-sm font-bold text-white">24-48 Hours Turnaround</div>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3 bg-blue-950/70 border border-blue-800/80 rounded-xl px-4 py-2.5 backdrop-blur-md">
-                  <Star className="w-5 h-5 text-amber-400 fill-amber-400" />
-                  <div className="text-left">
-                    <div className="text-[10px] text-slate-400 uppercase font-semibold">Client Trust</div>
-                    <div className="text-xs sm:text-sm font-bold text-white">4.9/5 Rated Service</div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Primary Call to Action Buttons */}
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-                <button
-                  onClick={() => {
-                    const el = document.getElementById('services-grid');
-                    el?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-display font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-amber-500/25 transition-all hover:scale-103 flex items-center gap-2 cursor-pointer"
-                >
-                  <Sparkles className="w-4 h-4 text-slate-950" />
-                  <span>Browse All 14 Services</span>
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-
-                <button
-                  onClick={() => handleOpenWhatsApp('Hello SP Fast Services, I want to talk to an expert about my requirements.')}
-                  className="px-6 py-3.5 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 border border-emerald-400/50 text-white font-bold text-sm sm:text-base transition-all hover:scale-103 flex items-center gap-2 shadow-xl shadow-emerald-700/30 cursor-pointer"
-                >
-                  <MessageCircle className="w-4 h-4 fill-current text-white" />
-                  <span>Chat on WhatsApp Directly</span>
-                </button>
-              </div>
-
-              {/* Fast Contact Chips */}
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 text-xs sm:text-sm">
-                <div className="flex items-center gap-2 bg-[#0c1630] border border-blue-800/70 rounded-full px-4 py-2 text-slate-300">
-                  <Phone className="w-3.5 h-3.5 text-amber-400" />
-                  <span>Direct Call & WhatsApp:</span>
-                  <button
-                    onClick={() => handleCopy(phoneNumber, 'phone number')}
-                    className="font-mono font-bold text-white hover:text-amber-400 transition-colors flex items-center gap-1.5"
-                    title="Click to copy phone number"
-                  >
-                    <span>7089900654</span>
-                    <Copy className="w-3.5 h-3.5 text-slate-400 hover:text-white" />
-                  </button>
-                </div>
-
-                <div className="flex items-center gap-2 bg-[#0c1630] border border-blue-800/70 rounded-full px-4 py-2 text-slate-300">
-                  <Mail className="w-3.5 h-3.5 text-amber-400" />
-                  <button
-                    onClick={() => handleCopy(emailAddress, 'email address')}
-                    className="font-mono text-white hover:text-amber-400 transition-colors flex items-center gap-1.5"
-                    title="Click to copy email address"
-                  >
-                    <span>spfastservices@gmail.com</span>
-                    <Copy className="w-3.5 h-3.5 text-slate-400 hover:text-white" />
-                  </button>
-                </div>
-              </div>
-
-            </div>
-
-            {/* Right Column: Interactive 3D Visiting Card Flip Showcase */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative mx-auto max-w-md lg:max-w-none">
-                {/* Glow Backdrop (static for zero GPU repaint flicker) */}
-                <div className="absolute -inset-1.5 rounded-3xl bg-gradient-to-r from-blue-600/30 via-amber-400/25 to-emerald-500/25 blur-xl pointer-events-none" />
-
-                <div className="relative bg-[#0b142c] border-2 border-blue-700/70 rounded-3xl p-4 sm:p-5 shadow-2xl space-y-3">
-                  
-                  {/* Card Header with Flip Toggle */}
-                  <div className="flex items-center justify-between px-1 gap-2">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <CreditCard className="w-4 h-4 text-amber-400 shrink-0" />
-                      <span className="text-xs uppercase font-extrabold tracking-wider text-amber-400 truncate">
-                        {cardFlipSide === 'front' ? 'Official Card Front' : 'Official Card Back'}
-                      </span>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setCardFlipSide(cardFlipSide === 'front' ? 'back' : 'front')}
-                      className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-900/80 hover:bg-blue-800 border border-blue-500/50 text-xs font-bold text-white transition-transform duration-200 active:scale-95 cursor-pointer shadow-sm shrink-0"
-                    >
-                      <RotateCw className={`w-3 h-3 text-amber-400 transition-transform duration-500 ${cardFlipSide === 'back' ? 'rotate-180' : ''}`} />
-                      <span>Flip Card</span>
-                    </button>
-                  </div>
-
-                  {/* True 3D Flip Card Display (both sides pre-rendered & inlined for 0ms instant open) */}
-                  <div
-                    onClick={() => setShowCardModal(true)}
-                    className="relative cursor-pointer aspect-[16/10] w-full perspective-1000 group"
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setShowCardModal(true);
-                      }
-                    }}
-                    aria-label="Open high-resolution visiting card preview"
-                  >
-                    <div
-                      className={`relative w-full h-full transition-transform duration-500 ease-out transform-style-3d ${
-                        cardFlipSide === 'back' ? 'rotate-y-180' : ''
-                      }`}
-                    >
-                      {/* Front Face */}
-                      <div className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden border-2 border-blue-500/60 bg-[#061028] backface-hidden shadow-inner">
-                        <img
-                          src={cardFrontFast}
-                          alt="SP Fast Services Visiting Card Front"
-                          width={760}
-                          height={475}
-                          loading="eager"
-                          decoding="sync"
-                          fetchPriority="high"
-                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent flex items-end p-3.5 sm:p-4 pointer-events-none">
-                          <div className="flex items-center justify-between w-full gap-2">
-                            <div>
-                              <div className="text-[11px] text-amber-400 font-bold uppercase tracking-wider">
-                                Banner & Contacts
-                              </div>
-                              <div className="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5">
-                                <span>Click to Zoom HD</span>
-                                <Eye className="w-3.5 h-3.5 text-amber-300" />
-                              </div>
-                            </div>
-                            <div className="w-8 h-8 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg">
-                              <Eye className="w-4 h-4" />
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Back Face */}
-                      <div className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden border-2 border-amber-400/60 bg-[#061028] backface-hidden rotate-y-180 shadow-inner">
-                        <img
-                          src={cardBackFast}
-                          alt="SP Fast Services Visiting Card Back"
-                          width={760}
-                          height={428}
-                          loading="eager"
-                          decoding="sync"
-                          className="w-full h-full object-contain bg-[#041442] transition-transform duration-300 group-hover:scale-[1.03]"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent flex items-end p-3.5 sm:p-4 pointer-events-none">
-                          <div className="flex items-center justify-between w-full gap-2">
-                            <div>
-                              <div className="text-[11px] text-amber-400 font-bold uppercase tracking-wider">
-                                14 Services Directory
-                              </div>
-                              <div className="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5">
-                                <span>Click to Zoom HD</span>
-                                <Eye className="w-3.5 h-3.5 text-amber-300" />
-                              </div>
-                            </div>
-                            <div className="w-8 h-8 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center shadow-lg">
-                              <Eye className="w-4 h-4" />
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Trust Micro-Badges */}
-                  <div className="grid grid-cols-2 gap-2 text-xs">
-                    <div className="flex items-center gap-2 p-2 rounded-xl bg-blue-950/80 border border-blue-800/60">
-                      <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <span className="text-slate-200 font-medium">Pan India Delivery</span>
-                    </div>
-                    <div className="flex items-center gap-2 p-2 rounded-xl bg-blue-950/80 border border-blue-800/60">
-                      <CheckCircle className="w-4 h-4 text-amber-400 shrink-0" />
-                      <span className="text-slate-200 font-medium">100% Trusted Guarantee</span>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* YELLOW TRUST BADGES RIBBON (Exact recreation from card with luxury icons) */}
-      <section className="bg-gradient-to-r from-[#eab308] via-[#facc15] to-[#eab308] text-slate-950 py-4 px-4 sm:px-6 shadow-2xl relative z-10">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 md:gap-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-900/25">
-            
-            {/* Badge 1: Fast Service */}
-            <div className="flex items-center justify-center gap-3 py-2 px-2">
-              <div className="w-10 h-10 rounded-full border-2 border-slate-950 flex items-center justify-center shrink-0 bg-white/20 shadow-sm">
-                <Clock className="w-5 h-5 text-slate-950 stroke-[2.5]" />
-              </div>
-              <div className="text-left">
-                <div className="font-display font-black text-sm sm:text-base uppercase leading-tight tracking-tight">
-                  Fast Service
-                </div>
-                <div className="text-[11px] font-bold text-slate-900/80">On-Time Execution</div>
-              </div>
-            </div>
-
-            {/* Badge 2: 100% Trusted */}
-            <div className="flex items-center justify-center gap-3 py-2 px-2">
-              <div className="w-10 h-10 rounded-full border-2 border-slate-950 flex items-center justify-center shrink-0 bg-white/20 shadow-sm">
-                <ShieldCheck className="w-5 h-5 text-slate-950 stroke-[2.5]" />
-              </div>
-              <div className="text-left">
-                <div className="font-display font-black text-sm sm:text-base uppercase leading-tight tracking-tight">
-                  100% Trusted
-                </div>
-                <div className="text-[11px] font-bold text-slate-900/80">Safe & Confidential</div>
-              </div>
-            </div>
-
-            {/* Badge 3: Customer Support */}
-            <div className="flex items-center justify-center gap-3 py-2 px-2">
-              <div className="w-10 h-10 rounded-full border-2 border-slate-950 flex items-center justify-center shrink-0 bg-white/20 shadow-sm">
-                <Headphones className="w-5 h-5 text-slate-950 stroke-[2.5]" />
-              </div>
-              <div className="text-left">
-                <div className="font-display font-black text-sm sm:text-base uppercase leading-tight tracking-tight">
-                  Customer Support
-                </div>
-                <div className="text-[11px] font-bold text-slate-900/80">Call & WhatsApp</div>
-              </div>
-            </div>
-
-            {/* Badge 4: Quality Work */}
-            <div className="flex items-center justify-center gap-3 py-2 px-2">
-              <div className="w-10 h-10 rounded-full border-2 border-slate-950 flex items-center justify-center shrink-0 bg-white/20 shadow-sm">
-                <Award className="w-5 h-5 text-slate-950 stroke-[2.5]" />
-              </div>
-              <div className="text-left">
-                <div className="font-display font-black text-sm sm:text-base uppercase leading-tight tracking-tight">
-                  Quality Work
-                </div>
-                <div className="text-[11px] font-bold text-slate-900/80">Professional Grade</div>
-              </div>
-            </div>
-
-            {/* Badge 5: Many More Services */}
-            <div className="col-span-2 sm:col-span-1 flex items-center justify-center gap-3 py-2 px-2">
-              <div className="w-10 h-10 rounded-full border-2 border-slate-950 flex items-center justify-center shrink-0 bg-white/20 shadow-sm">
-                <InfinityIcon className="w-5 h-5 text-slate-950 stroke-[2.5]" />
-              </div>
-              <div className="text-left">
-                <div className="font-display font-black text-sm sm:text-base uppercase leading-tight tracking-tight">
-                  Many More...
-                </div>
-                <div className="text-[11px] font-bold text-slate-900/80">Custom Solutions</div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* SERVICES DIRECTORY & INTERACTIVE GRID */}
-      <section id="services-grid" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 relative">
-        <div className="max-w-7xl mx-auto space-y-10">
-          
-          {/* Section Header */}
-          <div className="text-center space-y-4">
-            
-            <div className="inline-block relative">
-              {/* Yellow Brush "Our Services" */}
-              <div className="brush-badge-yellow px-8 py-2.5 rounded-sm transform -rotate-1 shadow-2xl inline-flex items-center gap-3">
-                <span className="font-brush text-3xl sm:text-4xl text-slate-950 font-black tracking-wider">
-                  Our Services
-                </span>
-              </div>
-              {/* Sunburst Rays Decoration */}
-              <div className="hidden sm:block absolute -top-4 -right-12 text-amber-400">
-                <svg className="w-10 h-10 animate-spin" style={{ animationDuration: '24s' }} viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" strokeWidth="2.5" strokeLinecap="round" />
-                </svg>
-              </div>
-            </div>
-
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black font-display text-white tracking-tight">
-              14 Online Services Under One Roof
-            </h2>
-            <p className="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">
-              Click any glossy card below to view service details or start an instant WhatsApp inquiry with our specialists.
-            </p>
-
-            {/* Filter Tabs & Search Bar */}
-            <div className="pt-4 flex flex-col md:flex-row items-center justify-between gap-4">
-              
-              {/* Filter Tabs */}
-              <div className="flex flex-wrap items-center justify-center gap-1.5 p-1.5 bg-[#0b142c] border border-blue-900/70 rounded-2xl shadow-lg">
-                {[
-                  { id: 'all', label: 'All Services (14)' },
-                  { id: 'web', label: 'Web & Tech' },
-                  { id: 'print', label: 'Printing & Design' },
-                  { id: 'gov', label: 'Government & Tax' },
-                  { id: 'wedding', label: 'Wedding & Events' }
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    onClick={() => setSelectedCategory(tab.id)}
-                    className={`px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-bold rounded-xl transition-all cursor-pointer ${
-                      selectedCategory === tab.id
-                        ? 'bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 shadow-md scale-102'
-                        : 'text-slate-300 hover:text-white hover:bg-blue-900/50'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
-
-              {/* Search Bar */}
-              <div className="relative w-full md:w-80">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search GST, Pan Card, Wedding, Print..."
-                  className="w-full pl-10 pr-9 py-2.5 bg-[#0c1630] border border-blue-800/90 rounded-xl text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 transition-colors shadow-inner"
-                />
-                {searchQuery && (
-                  <button
-                    onClick={() => setSearchQuery('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                )}
-              </div>
-
-            </div>
-
-          </div>
-
-          {/* THE 14 GLOSSY SERVICE CARDS GRID */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
-            {filteredServices.map((service) => (
-              <div
-                key={service.id}
-                onClick={() => setActiveServiceModal(service)}
-                className={`glossy-card group cursor-pointer rounded-3xl p-5 bg-gradient-to-br ${service.gradient} border-2 ${service.borderColor} shadow-2xl flex flex-col justify-between min-h-[195px]`}
+              <h1
+                className="font-display font-black tracking-tight text-white leading-[1.1] max-w-xl mx-auto lg:mx-0"
+                style={{ fontSize: 'clamp(2.25rem, 4.4vw, 3.75rem)', textWrap: 'balance' }}
               >
-                {/* Upper Area: Icon & Title */}
-                <div>
-                  <div className="flex items-start gap-3.5">
-                    {/* Glossy Icon Container */}
-                    <div className="p-3 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 shrink-0 shadow-inner group-hover:scale-110 transition-transform">
-                      {service.icon}
-                    </div>
+                Your Work...{' '}
+                <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-[#FDE047] via-[#FACC15] to-[#F59E0B]">
+                  Our Priority
+                  <svg
+                    className="absolute -bottom-2 left-0 w-full h-3 text-amber-400"
+                    viewBox="0 0 240 16"
+                    fill="none"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 12C65 3 160 14 237 5"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>
+              </h1>
 
-                    <div className="space-y-0.5 flex-1 min-w-0">
-                      <h3 className="font-display font-black text-lg sm:text-xl text-white tracking-tight leading-tight drop-shadow-sm">
-                        {service.title}
-                      </h3>
-                      {service.hindi && (
-                        <span className="inline-block text-xs font-bold text-amber-200/95 font-display bg-black/25 px-2 py-0.5 rounded-md mt-0.5">
-                          {service.hindi}
-                        </span>
-                      )}
-                    </div>
+              <div className="space-y-2 pt-1">
+                <p className="text-lg sm:text-xl font-semibold text-slate-100">
+                  Digital &amp; Online Services at Your Fingertips
+                </p>
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs sm:text-sm text-amber-200/95 font-medium">
+                  <span>All Online Services Under One Roof</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Pan India Service</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Fast, Reliable &amp; Secure</span>
+                </div>
+              </div>
+
+              {/* Primary CTA + Secondary Card Preview */}
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-3">
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('services', 'services')}
+                  className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#FACC15] to-[#EAB308] hover:from-[#FDE047] hover:to-[#FACC15] text-[#071A4A] font-display font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/20 transition-transform duration-150 hover:scale-[1.02] flex items-center gap-2 whitespace-nowrap cursor-pointer"
+                >
+                  <span>Explore Services</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setShowCardModal(true)}
+                  className="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/25 text-white font-semibold text-sm transition-colors flex items-center gap-2 whitespace-nowrap cursor-pointer"
+                >
+                  <Eye className="w-4 h-4 text-amber-300" />
+                  <span>View Visiting Card</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Right Column: Instant-Load Laptop Workspace Visual */}
+            <div className="lg:col-span-6 relative">
+              <div className="relative rounded-3xl overflow-hidden border-2 border-amber-400/45 shadow-2xl bg-[#041133]">
+                <img
+                  src={heroLaptopFast}
+                  alt="SP Fast Services digital workspace portal on laptop"
+                  width={920}
+                  height={517}
+                  loading="eager"
+                  decoding="sync"
+                  fetchPriority="high"
+                  className="w-full h-auto object-cover block"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#041133]/85 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-4">
+                  <span className="font-brush text-2xl sm:text-3xl text-amber-300 drop-shadow-md">
+                    Grow Your Business With Us
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleOpenWhatsApp('Hello SP Fast Services, I want to inquire about your online services.')
+                    }
+                    className="px-3.5 py-2 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs flex items-center gap-1.5 shadow-lg whitespace-nowrap cursor-pointer"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5 fill-current" />
+                    <span>Instant Chat</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Curve Divider */}
+        <div className="absolute bottom-0 left-0 right-0 overflow-hidden leading-none pointer-events-none">
+          <svg
+            className="relative block w-full h-8 sm:h-12 text-[#F4F7FC]"
+            viewBox="0 0 1200 120"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M0,40 C320,120 880,120 1200,40 L1200,120 L0,120 Z"
+              fill="currentColor"
+            />
+          </svg>
+        </div>
+      </section>
+
+      {/* OUR SERVICES — CRISP WHITE CARDS GRID */}
+      <section id="services" className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#F4F7FC]">
+        <div className="max-w-7xl mx-auto space-y-8">
+          {/* Ribbon Header */}
+          <div className="text-center space-y-3">
+            <div className="flex items-center justify-center gap-4">
+              <div className="hidden sm:flex flex-col gap-1 items-end w-20" aria-hidden="true">
+                <span className="h-0.5 w-16 bg-amber-400 rounded-full" />
+                <span className="h-0.5 w-10 bg-amber-500 rounded-full" />
+              </div>
+              <div className="ribbon-navy-badge px-10 py-2.5 shadow-lg">
+                <h2 className="font-display font-black text-2xl sm:text-3xl text-white tracking-tight">
+                  Our <span className="text-[#FACC15]">Services</span>
+                </h2>
+              </div>
+              <div className="hidden sm:flex flex-col gap-1 items-start w-20" aria-hidden="true">
+                <span className="h-0.5 w-16 bg-amber-400 rounded-full" />
+                <span className="h-0.5 w-10 bg-amber-500 rounded-full" />
+              </div>
+            </div>
+            <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
+              Select any service below to view included deliverables and start a pre-filled WhatsApp inquiry in one click.
+            </p>
+          </div>
+
+          {/* Filter Bar & Quick Search */}
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-1.5 p-1.5 bg-white border border-slate-200 rounded-xl shadow-xs">
+              {[
+                { id: 'all', label: 'All Services (15)' },
+                { id: 'web', label: 'Web & Digital' },
+                { id: 'print', label: 'Printing & Design' },
+                { id: 'gov', label: 'Tax & Govt' },
+                { id: 'wedding', label: 'Wedding Links' }
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setSelectedCategory(tab.id)}
+                  className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    selectedCategory === tab.id
+                      ? 'bg-[#071A4A] text-white shadow-xs'
+                      : 'text-slate-600 hover:text-[#071A4A] hover:bg-slate-100'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="relative w-full md:w-80">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search GST, PAN, Digital Card, Wedding..."
+                className="w-full pl-10 pr-9 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-[#0B1A3C] placeholder-slate-400 focus:outline-none focus:border-[#0B358D] shadow-xs"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                  aria-label="Clear search"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* White Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {filteredServices.map((service) => (
+              <button
+                key={service.id}
+                type="button"
+                onClick={() => setActiveServiceModal(service)}
+                className="service-card-white rounded-2xl p-5 text-left flex items-center justify-between gap-4 cursor-pointer group w-full"
+              >
+                <div className="flex items-start gap-3.5 min-w-0">
+                  <div
+                    className={`w-12 h-12 rounded-xl ${service.iconAccent} flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105`}
+                  >
+                    {service.icon}
                   </div>
-
-                  {/* Subtitle / Details */}
-                  <div className="mt-3.5 pt-2.5 border-t border-white/20">
-                    <p className="text-xs sm:text-sm font-semibold text-white/95 leading-snug drop-shadow-xs">
+                  <div className="min-w-0 space-y-0.5">
+                    <h3 className="font-display font-bold text-base text-[#0B1A3C] leading-snug group-hover:text-[#0B358D] transition-colors">
+                      {service.title}
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">
                       {service.subtitle}
                     </p>
+                    {service.hindi && (
+                      <p className="text-xs font-semibold text-[#0B358D] pt-0.5">
+                        {service.hindi}
+                      </p>
+                    )}
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-[#B45309] pt-1">
+                      <span>Know More</span>
+                      <ArrowRight className="w-3 h-3 transition-transform duration-150 group-hover:translate-x-1" />
+                    </span>
                   </div>
                 </div>
-
-                {/* Bottom WhatsApp Trigger Affordance */}
-                <div className="mt-4 pt-2 flex items-center justify-between text-xs font-bold text-white group-hover:text-amber-200 transition-colors">
-                  <span className="flex items-center gap-1.5">
-                    <MessageCircle className="w-3.5 h-3.5 fill-current text-white" />
-                    <span>Inquire on WhatsApp</span>
-                  </span>
-                  <div className="w-7 h-7 rounded-full bg-white/20 group-hover:bg-white group-hover:text-slate-950 text-white flex items-center justify-center transition-all group-hover:translate-x-1">
-                    <ChevronRight className="w-4 h-4 stroke-[3]" />
-                  </div>
-                </div>
-              </div>
+                <ChevronRight className="w-5 h-5 text-slate-400 group-hover:text-[#0B358D] shrink-0 transition-transform duration-150 group-hover:translate-x-0.5" />
+              </button>
             ))}
           </div>
 
           {filteredServices.length === 0 && (
-            <div className="text-center py-14 bg-blue-950/40 rounded-3xl border border-blue-900/60 p-8 space-y-4">
-              <Search className="w-12 h-12 text-slate-500 mx-auto" />
-              <h3 className="text-xl font-bold text-white">No services found for "{searchQuery}"</h3>
-              <p className="text-sm text-slate-400">
-                Try searching for 'GST', 'Pan', 'Wedding', 'Visiting', or 'Banner'.
+            <div className="text-center py-12 bg-white rounded-2xl border border-slate-200 p-8 space-y-3">
+              <Search className="w-10 h-10 text-slate-400 mx-auto" />
+              <h3 className="text-lg font-bold text-[#0B1A3C]">
+                No services found for "{searchQuery}"
+              </h3>
+              <p className="text-sm text-slate-600">
+                Try searching for GST, PAN Card, Wedding, Visiting Card, or Printing.
               </p>
               <button
+                type="button"
                 onClick={() => {
                   setSearchQuery('');
                   setSelectedCategory('all');
                 }}
-                className="px-5 py-2.5 bg-blue-800 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-all"
+                className="px-4 py-2 bg-[#071A4A] hover:bg-[#0B2B78] text-white rounded-xl text-xs font-bold cursor-pointer"
               >
-                Reset Search Filters
+                Show All Services
               </button>
             </div>
           )}
-
-          {/* "GROW YOUR BUSINESS WITH US" BRUSH BANNER (Extracted directly from Visiting Card) */}
-          <div className="relative mt-12 pt-6">
-            <div className="bg-gradient-to-r from-blue-950 via-[#0d1c40] to-blue-950 border-2 border-amber-400/60 rounded-3xl p-6 sm:p-10 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden">
-              
-              <div className="space-y-3 text-center md:text-left">
-                {/* Yellow Brush Badge */}
-                <div className="inline-block brush-badge-yellow px-6 py-2 transform -rotate-1 rounded shadow-lg">
-                  <span className="font-brush text-2xl sm:text-3xl text-slate-950 font-black">
-                    Grow Your Business With Us
-                  </span>
-                </div>
-
-                <div className="font-brush text-2xl sm:text-4xl text-amber-300 font-bold">
-                  Thank You ♥ - for Choosing Us
-                </div>
-
-                <p className="text-sm text-slate-300 max-w-xl leading-relaxed">
-                  Fast execution for startup registrations, visiting cards, digital wedding invitation links, 
-                  GST compliances, and modern websites across India.
-                </p>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full md:w-auto">
-                <button
-                  onClick={() => handleOpenWhatsApp('Hello SP Fast Services, I want to discuss how you can help me grow my business.')}
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-slate-950 font-black text-sm shadow-xl flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <MessageCircle className="w-4 h-4 fill-current text-white" />
-                  <span className="text-white">Chat on WhatsApp</span>
-                </button>
-
-                <a
-                  href={`tel:+91${phoneNumber}`}
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm shadow-xl flex items-center justify-center gap-2"
-                >
-                  <Phone className="w-4 h-4 fill-current" />
-                  <span>Call 7089900654</span>
-                </a>
-              </div>
-
-            </div>
-          </div>
-
         </div>
       </section>
 
-      {/* 3-STEP SERVICE PROCESS SECTION */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-[#040816] border-y border-blue-950">
-        <div className="max-w-7xl mx-auto space-y-12">
-          <div className="text-center space-y-3">
-            <span className="text-xs uppercase font-extrabold tracking-widest text-amber-400">
-              Simple & Hassle-Free
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-black font-display text-white">
-              How SP Fast Services Works
-            </h2>
-            <p className="text-sm text-slate-400 max-w-xl mx-auto">
-              Get your work done smoothly in 3 simple steps without standing in long queues or dealing with complex portals.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Step 1 */}
-            <div className="p-6 rounded-3xl bg-[#081126] border border-blue-800/60 shadow-xl space-y-4 text-center sm:text-left relative">
-              <div className="w-12 h-12 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center font-display font-black text-xl shadow-lg">
-                1
-              </div>
-              <h3 className="text-lg font-bold font-display text-white">
-                Select Service & Connect
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Click any service card or WhatsApp button (7089900654) and tell us your requirement or send basic details.
-              </p>
-            </div>
-
-            {/* Step 2 */}
-            <div className="p-6 rounded-3xl bg-[#081126] border border-blue-800/60 shadow-xl space-y-4 text-center sm:text-left relative">
-              <div className="w-12 h-12 rounded-2xl bg-sky-400 text-slate-950 flex items-center justify-center font-display font-black text-xl shadow-lg">
-                2
-              </div>
-              <h3 className="text-lg font-bold font-display text-white">
-                Instant Verification & Draft
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Our experts review your documents or design draft, verifying 100% compliance before processing.
-              </p>
-            </div>
-
-            {/* Step 3 */}
-            <div className="p-6 rounded-3xl bg-[#081126] border border-blue-800/60 shadow-xl space-y-4 text-center sm:text-left relative">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-400 text-slate-950 flex items-center justify-center font-display font-black text-xl shadow-lg">
-                3
-              </div>
-              <h3 className="text-lg font-bold font-display text-white">
-                Fast Online & Courier Delivery
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Receive your digital certificate, website, or wedding link online, or get printed cards shipped right to your address.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* QUICK INQUIRY FORM & DIRECT CONTACT */}
-      <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#050b18]">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            
-            {/* Left: Contact Info */}
-            <div className="lg:col-span-5 space-y-6">
-              <div className="space-y-2">
-                <span className="text-xs uppercase font-extrabold tracking-widest text-amber-400">
-                  Priority Communication Desk
-                </span>
-                <h2 className="text-3xl font-black font-display text-white">
-                  Connect Directly
+      {/* WHY CHOOSE US + ABOUT SP FAST SERVICES (Royal Navy & Gold Split Showcase) */}
+      <section id="about" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-[#F4F7FC]">
+        <div className="max-w-7xl mx-auto space-y-8">
+          {/* Why Choose SP Fast Services Bar */}
+          <div
+            id="why-us"
+            className="rounded-3xl overflow-hidden shadow-xl border border-blue-900/20 grid grid-cols-1 lg:grid-cols-12"
+          >
+            {/* Left Navy 4-Pillar Strip */}
+            <div className="lg:col-span-9 bg-gradient-to-br from-[#061844] via-[#0B286E] to-[#071A4A] p-6 sm:p-8 text-white flex flex-col justify-center space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-display font-black text-xl sm:text-2xl tracking-tight">
+                  Why Choose <span className="text-[#FACC15]">SP Fast Services?</span>
                 </h2>
-                <p className="text-sm text-slate-300 leading-relaxed">
-                  Call or WhatsApp directly on our official business helpline for inquiries, quotations, and quick orders.
-                </p>
+                <span className="text-xs text-slate-300">Fast · Reliable · Secure</span>
               </div>
 
-              {/* Info Cards */}
-              <div className="space-y-3.5">
-                
-                {/* Phone & WhatsApp Card */}
-                <div className="p-4 rounded-2xl bg-[#0b142c] border border-blue-800/70 flex items-center justify-between shadow-md">
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-                      <Phone className="w-5 h-5 fill-current" />
-                    </div>
-                    <div>
-                      <div className="text-xs text-slate-400 font-semibold">Call & WhatsApp</div>
-                      <div className="font-mono text-base font-bold text-white">7089900654</div>
-                    </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-6">
+                <div className="flex flex-col items-start gap-2">
+                  <div className="w-10 h-10 rounded-xl bg-amber-400/15 text-[#FACC15] flex items-center justify-center">
+                    <Zap className="w-5 h-5" />
                   </div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => handleCopy(phoneNumber, 'phone number')}
-                      className="p-2 rounded-lg bg-blue-900/60 hover:bg-blue-800 text-slate-300 hover:text-white transition-colors cursor-pointer"
-                      title="Copy Phone Number"
-                    >
-                      <Copy className="w-4 h-4" />
-                    </button>
-                    <a
-                      href={`tel:+91${phoneNumber}`}
-                      className="px-3.5 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold text-xs hover:bg-amber-300 transition-colors"
-                    >
-                      Call
-                    </a>
+                  <div className="font-display font-bold text-sm text-white">Fast Delivery</div>
+                  <div className="text-xs text-slate-300">Same-day &amp; 24–48 hr turnaround</div>
+                </div>
+
+                <div className="flex flex-col items-start gap-2">
+                  <div className="w-10 h-10 rounded-xl bg-amber-400/15 text-[#FACC15] flex items-center justify-center">
+                    <ShieldCheck className="w-5 h-5" />
+                  </div>
+                  <div className="font-display font-bold text-sm text-white">Trusted Service</div>
+                  <div className="text-xs text-slate-300">100% confidential &amp; accurate filing</div>
+                </div>
+
+                <div className="flex flex-col items-start gap-2">
+                  <div className="w-10 h-10 rounded-xl bg-amber-400/15 text-[#FACC15] flex items-center justify-center">
+                    <Headphones className="w-5 h-5" />
+                  </div>
+                  <div className="font-display font-bold text-sm text-white">Direct Support</div>
+                  <div className="text-xs text-slate-300">Dedicated Call &amp; WhatsApp desk</div>
+                </div>
+
+                <div className="flex flex-col items-start gap-2">
+                  <div className="w-10 h-10 rounded-xl bg-amber-400/15 text-[#FACC15] flex items-center justify-center">
+                    <Star className="w-5 h-5 fill-current" />
+                  </div>
+                  <div className="font-display font-bold text-sm text-white">Quality Work</div>
+                  <div className="text-xs text-slate-300">Clean print &amp; digital standards</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Gold Highlights Panel */}
+            <div className="lg:col-span-3 gold-panel-gradient text-[#071A4A] p-6 sm:p-8 flex flex-col justify-center gap-4">
+              <div className="flex items-center gap-3">
+                <Users className="w-6 h-6 shrink-0" />
+                <div>
+                  <div className="font-display font-black text-xl leading-none tabular-nums">100%</div>
+                  <div className="text-xs font-bold uppercase tracking-wide mt-0.5">Client Satisfaction</div>
+                </div>
+              </div>
+              <div className="h-px bg-[#071A4A]/15" />
+              <div className="flex items-center gap-3">
+                <Award className="w-6 h-6 shrink-0" />
+                <div>
+                  <div className="font-display font-black text-xl leading-none tabular-nums">15+ Services</div>
+                  <div className="text-xs font-bold uppercase tracking-wide mt-0.5">Under One Roof</div>
+                </div>
+              </div>
+              <div className="h-px bg-[#071A4A]/15" />
+              <div className="flex items-center gap-3">
+                <MapPin className="w-6 h-6 shrink-0" />
+                <div>
+                  <div className="font-display font-black text-xl leading-none">Pan India</div>
+                  <div className="text-xs font-bold uppercase tracking-wide mt-0.5">Online &amp; Courier Reach</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* About SP Fast Services Split Card */}
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <div className="lg:col-span-5 relative min-h-[240px] bg-[#061844]">
+              <img
+                src={aboutHandshakeFast}
+                alt="Business partnership handshake representing SP Fast Services"
+                width={800}
+                height={450}
+                loading="eager"
+                decoding="async"
+                className="w-full h-full object-cover block"
+              />
+            </div>
+            <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center space-y-4">
+              <div className="text-xs font-bold uppercase tracking-widest text-[#B45309]">
+                About SP Fast Services
+              </div>
+              <h2
+                className="font-display font-black text-2xl sm:text-3xl text-[#071A4A] leading-tight"
+                style={{ textWrap: 'balance' }}
+              >
+                Building Your Digital Future with Speed &amp; Clarity
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                We provide a complete range of online and offline services with a professional approach, fast delivery, and dependable support. From setting up your business website, logo, and visiting cards to filing GST, TIN, TDS, and PAN applications, our goal is to keep your work effortless.
+              </p>
+              <div className="pt-2 flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('contact', 'contact')}
+                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FACC15] to-[#EAB308] hover:from-[#FDE047] hover:to-[#FACC15] text-[#071A4A] font-display font-extrabold text-xs sm:text-sm shadow-sm flex items-center gap-2 cursor-pointer"
+                >
+                  <span>Know More</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <span className="font-brush text-2xl text-[#0B358D]">
+                  Thank You for Choosing Us
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* VISITING CARD GALLERY & 3-STEP WORKFLOW */}
+      <section id="gallery" className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white border-y border-slate-200">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          {/* Left: Interactive 3D Visiting Card Flip Showcase */}
+          <div className="lg:col-span-6 space-y-4">
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <div className="text-xs font-bold uppercase tracking-widest text-[#B45309]">
+                  Visiting Card Gallery
+                </div>
+                <h2 className="font-display font-black text-2xl text-[#071A4A]">
+                  Official Front &amp; Back Card
+                </h2>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setCardFlipSide(cardFlipSide === 'front' ? 'back' : 'front')}
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#071A4A] hover:bg-[#0B2B78] text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
+              >
+                <RotateCw
+                  className={`w-3.5 h-3.5 text-[#FACC15] transition-transform duration-500 ${
+                    cardFlipSide === 'back' ? 'rotate-180' : ''
+                  }`}
+                />
+                <span>{cardFlipSide === 'front' ? 'View Back' : 'View Front'}</span>
+              </button>
+            </div>
+
+            {/* 3D Flip Container */}
+            <div
+              onClick={() => setShowCardModal(true)}
+              className="relative cursor-pointer aspect-[16/10] w-full perspective-1000 group"
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setShowCardModal(true);
+                }
+              }}
+              aria-label="Open high-resolution visiting card preview"
+            >
+              <div
+                className={`relative w-full h-full transition-transform duration-500 ease-out transform-style-3d ${
+                  cardFlipSide === 'back' ? 'rotate-y-180' : ''
+                }`}
+              >
+                <div className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden border-2 border-slate-200 bg-[#041442] backface-hidden shadow-lg">
+                  <img
+                    src={cardFrontFast}
+                    alt="SP Fast Services Visiting Card Front"
+                    width={680}
+                    height={425}
+                    loading="eager"
+                    decoding="sync"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end p-4 pointer-events-none">
+                    <div className="flex items-center justify-between w-full text-white text-xs font-bold">
+                      <span>Front Side · Click to Zoom HD</span>
+                      <Eye className="w-4 h-4 text-[#FACC15]" />
+                    </div>
                   </div>
                 </div>
 
-                {/* Email Card */}
-                <div className="p-4 rounded-2xl bg-[#0b142c] border border-blue-800/70 flex items-center justify-between shadow-md">
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-11 h-11 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center">
-                      <Mail className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <div className="text-xs text-slate-400 font-semibold">Official Email</div>
-                      <div className="font-mono text-xs sm:text-sm font-bold text-white break-all">spfastservices@gmail.com</div>
+                <div className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden border-2 border-amber-400 bg-[#041442] backface-hidden rotate-y-180 shadow-lg">
+                  <img
+                    src={cardBackFast}
+                    alt="SP Fast Services Visiting Card Back"
+                    width={680}
+                    height={382}
+                    loading="eager"
+                    decoding="sync"
+                    className="w-full h-full object-contain"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end p-4 pointer-events-none">
+                    <div className="flex items-center justify-between w-full text-white text-xs font-bold">
+                      <span>Back Side · Click to Zoom HD</span>
+                      <Eye className="w-4 h-4 text-[#FACC15]" />
                     </div>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: 3-Step Workflow */}
+          <div className="lg:col-span-6 space-y-6">
+            <div className="space-y-2">
+              <div className="text-xs font-bold uppercase tracking-widest text-[#B45309]">
+                Simple Process
+              </div>
+              <h2 className="font-display font-black text-2xl sm:text-3xl text-[#071A4A]">
+                How We Get Your Work Done
+              </h2>
+              <p className="text-sm text-slate-600">
+                Complete your documentation or design order in three clear steps without standing in queues.
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              {[
+                {
+                  step: '01',
+                  title: 'Choose Your Service & Connect',
+                  desc: 'Pick any service card or call 7089900654 on WhatsApp to share your basic requirements.'
+                },
+                {
+                  step: '02',
+                  title: 'Quick Verification & Design Draft',
+                  desc: 'We verify your documents or share design proofs directly on WhatsApp for your approval.'
+                },
+                {
+                  step: '03',
+                  title: 'Fast Digital or Courier Delivery',
+                  desc: 'Receive your website, wedding link, or tax certificate online, or printed cards shipped anywhere in India.'
+                }
+              ].map((item) => (
+                <div
+                  key={item.step}
+                  className="p-4 rounded-2xl bg-[#F4F7FC] border border-slate-200 flex items-start gap-4"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-[#071A4A] text-[#FACC15] font-display font-black text-sm flex items-center justify-center shrink-0 tabular-nums">
+                    {item.step}
+                  </div>
+                  <div>
+                    <h3 className="font-display font-bold text-base text-[#0B1A3C]">{item.title}</h3>
+                    <p className="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* LET'S GROW TOGETHER CTA BANNER */}
+      <section className="py-10 px-4 sm:px-6 lg:px-8 bg-[#F4F7FC]">
+        <div className="max-w-7xl mx-auto rounded-3xl overflow-hidden shadow-xl bg-gradient-to-r from-[#061844] via-[#0B2B78] to-[#061844] text-white p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6 border border-blue-900/40">
+          <div className="flex items-center gap-4 text-center sm:text-left flex-col sm:flex-row">
+            <img
+              src={ctaMegaphoneFast}
+              alt="Announcement megaphone"
+              width={84}
+              height={84}
+              loading="eager"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-amber-400/40 shrink-0"
+            />
+            <div>
+              <h2 className="font-display font-black text-2xl sm:text-3xl text-white">
+                Let&apos;s <span className="text-[#FACC15]">Grow Together!</span>
+              </h2>
+              <p className="text-sm text-slate-200 mt-1">
+                Get in touch for any online service, design, printing, or tax compliance query.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() =>
+                handleOpenWhatsApp('Hello SP Fast Services, I want to discuss my service requirements.')
+              }
+              className="px-6 py-3.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-display font-extrabold text-sm shadow-lg flex items-center gap-2 whitespace-nowrap cursor-pointer"
+            >
+              <MessageCircle className="w-4 h-4 fill-current" />
+              <span>Chat on WhatsApp</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+
+            <a
+              href={`tel:+91${PHONE_NUMBER}`}
+              className="px-5 py-3.5 rounded-xl bg-gradient-to-r from-[#FACC15] to-[#EAB308] hover:from-[#FDE047] hover:to-[#FACC15] text-[#071A4A] font-display font-extrabold text-sm shadow-lg flex items-center gap-2 whitespace-nowrap tabular-nums"
+            >
+              <Phone className="w-4 h-4 fill-current" />
+              <span>{PHONE_NUMBER}</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT DESK & WHATSAPP INQUIRY FORM */}
+      <section id="contact" className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#F4F7FC]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left: Direct Contact Details */}
+          <div className="lg:col-span-5 space-y-5">
+            <div className="space-y-2">
+              <div className="text-xs font-bold uppercase tracking-widest text-[#B45309]">
+                Direct Contact Desk
+              </div>
+              <h2 className="font-display font-black text-2xl sm:text-3xl text-[#071A4A]">
+                Connect Instantly
+              </h2>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Reach out directly via phone, WhatsApp, or email for quick quotations and document checklists.
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-11 h-11 rounded-xl bg-emerald-50 text-[#16A34A] flex items-center justify-center shrink-0">
+                    <Phone className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="text-xs text-slate-500 font-semibold">Call &amp; WhatsApp</div>
+                    <div className="font-mono text-base font-bold text-[#071A4A] tabular-nums">{PHONE_NUMBER}</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
                   <button
-                    onClick={() => handleCopy(emailAddress, 'email address')}
-                    className="p-2 rounded-lg bg-blue-900/60 hover:bg-blue-800 text-slate-300 hover:text-white transition-colors shrink-0 cursor-pointer"
-                    title="Copy Email"
+                    type="button"
+                    onClick={() => handleCopy(PHONE_NUMBER, 'phone number')}
+                    className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer"
+                    title="Copy Phone Number"
                   >
                     <Copy className="w-4 h-4" />
                   </button>
+                  <a
+                    href={`tel:+91${PHONE_NUMBER}`}
+                    className="px-3.5 py-2 rounded-lg bg-[#071A4A] text-white font-bold text-xs hover:bg-[#0B2B78]"
+                  >
+                    Call
+                  </a>
                 </div>
+              </div>
 
-                {/* Pan India Coverage */}
-                <div className="p-4 rounded-2xl bg-[#0b142c] border border-blue-800/70 flex items-center gap-3.5 shadow-md">
-                  <div className="w-11 h-11 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
-                    <MapPin className="w-5 h-5" />
+              <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#0B358D] flex items-center justify-center shrink-0">
+                    <Mail className="w-5 h-5" />
                   </div>
-                  <div>
-                    <div className="text-xs text-slate-400 font-semibold">Service Coverage</div>
-                    <div className="text-sm font-bold text-white">All 28 States & UTs (Pan-India)</div>
-                    <div className="text-xs text-slate-400">Digital certificates sent instantly via WhatsApp/Email</div>
+                  <div className="min-w-0">
+                    <div className="text-xs text-slate-500 font-semibold">Official Email</div>
+                    <div className="font-mono text-xs sm:text-sm font-bold text-[#071A4A] truncate">
+                      {EMAIL_ADDRESS}
+                    </div>
                   </div>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => handleCopy(EMAIL_ADDRESS, 'email address')}
+                  className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 shrink-0 cursor-pointer"
+                  title="Copy Email Address"
+                >
+                  <Copy className="w-4 h-4" />
+                </button>
+              </div>
 
+              <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-amber-50 text-[#B45309] flex items-center justify-center shrink-0">
+                  <MapPin className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-xs text-slate-500 font-semibold">Service Reach</div>
+                  <div className="text-sm font-bold text-[#071A4A]">All 28 States &amp; UTs (Pan India)</div>
+                  <div className="text-xs text-slate-600">Digital delivery on WhatsApp/Email + Courier prints</div>
+                </div>
               </div>
             </div>
+          </div>
 
-            {/* Right: Quick Quotation Form */}
-            <div className="lg:col-span-7 bg-[#0b142c] border-2 border-blue-800/70 rounded-3xl p-6 sm:p-8 shadow-2xl relative">
-              <div className="space-y-4">
-                <div>
-                  <h3 className="text-xl font-bold font-display text-white">
-                    Send Instant WhatsApp Service Request
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-400">
-                    Fill the form to format your inquiry and send it directly to WhatsApp for fast quotation.
-                  </p>
-                </div>
+          {/* Right: Quick WhatsApp Inquiry Form */}
+          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-lg">
+            <div className="space-y-4">
+              <div>
+                <h3 className="text-xl font-black font-display text-[#071A4A]">
+                  Send Instant WhatsApp Request
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                  Enter your details below to send a formatted service request directly to our WhatsApp desk.
+                </p>
+              </div>
 
-                <form onSubmit={handleCustomFormSubmit} className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1.5">
-                        Your Name
-                      </label>
-                      <input
-                        type="text"
-                        value={customName}
-                        onChange={(e) => setCustomName(e.target.value)}
-                        placeholder="e.g. Rahul Sharma"
-                        required
-                        className="w-full px-4 py-2.5 bg-[#070e20] border border-blue-900 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-colors shadow-inner"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1.5">
-                        Your WhatsApp Number
-                      </label>
-                      <input
-                        type="tel"
-                        value={customPhone}
-                        onChange={(e) => setCustomPhone(e.target.value)}
-                        placeholder="e.g. 9876543210"
-                        required
-                        className="w-full px-4 py-2.5 bg-[#070e20] border border-blue-900 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-colors shadow-inner"
-                      />
-                    </div>
-                  </div>
-
+              <form onSubmit={handleCustomFormSubmit} className="space-y-4" noValidate>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1.5">
-                      Required Online Service
+                    <label htmlFor="quote-name" className="block text-xs font-bold text-[#0B1A3C] mb-1.5">
+                      Your Full Name
                     </label>
-                    <select
-                      value={customService}
-                      onChange={(e) => setCustomService(e.target.value)}
-                      className="w-full px-4 py-2.5 bg-[#070e20] border border-blue-900 rounded-xl text-sm text-white focus:outline-none focus:border-amber-400 transition-colors"
-                    >
-                      {services.map((s) => (
-                        <option key={s.id} value={s.title}>
-                          {s.title} {s.hindi ? `(${s.hindi})` : ''}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1.5">
-                      Specific Instructions or Notes (Optional)
-                    </label>
-                    <textarea
-                      rows={3}
-                      value={customNotes}
-                      onChange={(e) => setCustomNotes(e.target.value)}
-                      placeholder="e.g. Need GST registration for new proprietorship firm, or need 1000 visiting cards with velvet finish..."
-                      className="w-full px-4 py-2.5 bg-[#070e20] border border-blue-900 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-colors shadow-inner"
+                    <input
+                      id="quote-name"
+                      type="text"
+                      value={customName}
+                      onChange={(e) => setCustomName(e.target.value)}
+                      placeholder="e.g. Rahul Sharma"
+                      required
+                      className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-slate-200 rounded-xl text-sm text-[#0B1A3C] placeholder-slate-400 focus:outline-none focus:border-[#0B358D]"
                     />
                   </div>
 
-                  <div className="pt-2">
-                    <button
-                      type="submit"
-                      className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-600 hover:from-emerald-400 hover:to-green-400 text-slate-950 font-display font-black text-sm sm:text-base shadow-xl shadow-emerald-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
-                    >
-                      <Send className="w-4 h-4" />
-                      <span>Send via WhatsApp to 7089900654</span>
-                    </button>
+                  <div>
+                    <label htmlFor="quote-phone" className="block text-xs font-bold text-[#0B1A3C] mb-1.5">
+                      Your WhatsApp / Phone Number
+                    </label>
+                    <input
+                      id="quote-phone"
+                      type="tel"
+                      value={customPhone}
+                      onChange={(e) => setCustomPhone(e.target.value)}
+                      placeholder="e.g. 9876543210"
+                      required
+                      className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-slate-200 rounded-xl text-sm text-[#0B1A3C] placeholder-slate-400 focus:outline-none focus:border-[#0B358D]"
+                    />
                   </div>
-                </form>
-              </div>
-            </div>
+                </div>
 
+                <div>
+                  <label htmlFor="quote-service" className="block text-xs font-bold text-[#0B1A3C] mb-1.5">
+                    Select Required Service
+                  </label>
+                  <select
+                    id="quote-service"
+                    value={customService}
+                    onChange={(e) => setCustomService(e.target.value)}
+                    className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-slate-200 rounded-xl text-sm text-[#0B1A3C] focus:outline-none focus:border-[#0B358D]"
+                  >
+                    {SERVICES.map((s) => (
+                      <option key={s.id} value={s.title}>
+                        {s.title} {s.hindi ? `(${s.hindi})` : ''}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="quote-notes" className="block text-xs font-bold text-[#0B1A3C] mb-1.5">
+                    Requirement Details (Optional)
+                  </label>
+                  <textarea
+                    id="quote-notes"
+                    rows={3}
+                    value={customNotes}
+                    onChange={(e) => setCustomNotes(e.target.value)}
+                    placeholder="e.g. Need GST registration for new firm, or 1000 matte visiting cards..."
+                    className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-slate-200 rounded-xl text-sm text-[#0B1A3C] placeholder-slate-400 focus:outline-none focus:border-[#0B358D]"
+                  />
+                </div>
+
+                {formError && (
+                  <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
+                    {formError}
+                  </div>
+                )}
+
+                {formSent && (
+                  <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
+                    <CheckCircle className="w-4 h-4 text-[#16A34A] shrink-0" />
+                    <span>Inquiry formatted and opened in WhatsApp!</span>
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  className="w-full py-3.5 px-6 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-display font-extrabold text-sm sm:text-base shadow-md transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <Send className="w-4 h-4" />
+                  <span>Send via WhatsApp ({PHONE_NUMBER})</span>
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* FAQS SECTION */}
-      <section className="py-14 px-4 sm:px-6 lg:px-8 bg-[#040816] border-t border-blue-950">
-        <div className="max-w-4xl mx-auto space-y-8">
+      {/* FREQUENTLY ASKED QUESTIONS */}
+      <section className="py-12 px-4 sm:px-6 lg:px-8 bg-white border-t border-slate-200">
+        <div className="max-w-4xl mx-auto space-y-6">
           <div className="text-center space-y-2">
-            <span className="text-xs uppercase font-extrabold tracking-widest text-amber-400">
-              Clear & Transparent
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-black font-display text-white">
+            <div className="text-xs font-bold uppercase tracking-widest text-[#B45309]">
+              Clear &amp; Transparent
+            </div>
+            <h2 className="font-display font-black text-2xl sm:text-3xl text-[#071A4A]">
               Frequently Asked Questions
             </h2>
           </div>
 
           <div className="space-y-3">
-            {faqs.map((faq, idx) => (
+            {FAQS.map((faq, idx) => (
               <div
                 key={idx}
-                className="rounded-2xl bg-[#091124] border border-blue-900/60 overflow-hidden transition-all shadow-md"
+                className="rounded-2xl bg-[#F8FAFC] border border-slate-200 overflow-hidden"
               >
                 <button
+                  type="button"
                   onClick={() => setOpenFaqIndex(openFaqIndex === idx ? null : idx)}
-                  className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-white hover:text-amber-400 transition-colors cursor-pointer"
+                  className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#071A4A] hover:text-[#0B358D] cursor-pointer"
                 >
                   <span className="flex items-center gap-3">
-                    <HelpCircle className="w-4 h-4 text-amber-400 shrink-0" />
+                    <HelpCircle className="w-4 h-4 text-[#B45309] shrink-0" />
                     <span>{faq.q}</span>
                   </span>
                   <ChevronDown
-                    className={`w-4 h-4 text-slate-400 transition-transform ${
-                      openFaqIndex === idx ? 'rotate-180 text-amber-400' : ''
+                    className={`w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200 ${
+                      openFaqIndex === idx ? 'rotate-180 text-[#0B358D]' : ''
                     }`}
                   />
                 </button>
-
                 {openFaqIndex === idx && (
-                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-blue-950">
+                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/80">
                     {faq.a}
                   </div>
                 )}
@@ -1233,290 +1382,293 @@ export default function App() {
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="bg-[#02050e] border-t border-blue-950 py-12 px-4 sm:px-6 lg:px-8 text-xs text-slate-400">
-        <div className="max-w-7xl mx-auto space-y-8">
-          
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-blue-950">
-            {/* Brand */}
-            <div className="flex items-center gap-3 text-center md:text-left">
-              <div className="flex items-baseline font-black font-display text-3xl">
-                <span className="text-cyan-400">S</span>
-                <span className="text-amber-400">P</span>
+      {/* DARK NAVY FOOTER */}
+      <footer className="bg-[#040D24] text-slate-300 py-10 px-4 sm:px-6 lg:px-8 text-xs">
+        <div className="max-w-7xl mx-auto space-y-6">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-blue-900/50">
+            <div className="flex items-center gap-3">
+              <div className="flex items-baseline font-black font-display text-2xl">
+                <span className="text-sky-400">S</span>
+                <span className="text-[#FACC15]">P</span>
               </div>
               <div>
-                <div className="font-display font-extrabold text-white text-base uppercase">
+                <div className="font-display font-black text-white text-sm uppercase">
                   FAST SERVICES
                 </div>
-                <div className="text-[10px] text-amber-400 font-bold tracking-widest">
-                  YOUR WORK OUR PRIORITY · PAN INDIA
+                <div className="text-[11px] text-amber-300 font-semibold">
+                  Your Work Our Priority · Pan India Service
                 </div>
               </div>
             </div>
 
-            {/* Helpline Contacts */}
-            <div className="flex flex-wrap items-center justify-center gap-4 text-slate-300">
-              <a href={`tel:+91${phoneNumber}`} className="hover:text-amber-400 transition-colors flex items-center gap-2 font-mono text-sm font-bold">
-                <Phone className="w-4 h-4 text-amber-400" />
-                <span>7089900654</span>
+            <nav className="flex flex-wrap items-center justify-center gap-5 text-slate-300 font-medium">
+              <a href="#home" className="hover:text-amber-300 transition-colors">Home</a>
+              <a href="#services" className="hover:text-amber-300 transition-colors">Our Services</a>
+              <a href="#about" className="hover:text-amber-300 transition-colors">About Us</a>
+              <a href="#gallery" className="hover:text-amber-300 transition-colors">Gallery</a>
+              <a href="#contact" className="hover:text-amber-300 transition-colors">Contact Us</a>
+            </nav>
+
+            <div className="flex items-center gap-3">
+              <a
+                href={`tel:+91${PHONE_NUMBER}`}
+                className="hover:text-amber-300 flex items-center gap-1.5 font-mono font-bold tabular-nums"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#FACC15]" />
+                <span>{PHONE_NUMBER}</span>
               </a>
-              <span className="text-slate-700">|</span>
-              <a href={`mailto:${emailAddress}`} className="hover:text-amber-400 transition-colors flex items-center gap-2 font-mono text-xs sm:text-sm">
-                <Mail className="w-4 h-4 text-amber-400" />
-                <span>spfastservices@gmail.com</span>
+              <span className="text-blue-800" aria-hidden="true">|</span>
+              <a
+                href={`mailto:${EMAIL_ADDRESS}`}
+                className="hover:text-amber-300 flex items-center gap-1.5"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#FACC15]" />
+                <span>{EMAIL_ADDRESS}</span>
               </a>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 text-[11px]">
-            <div>
-              © {new Date().getFullYear()} SP Fast Services. All Rights Reserved. Pan-India Online Services.
-            </div>
-            <div>
-              Built with precision for Fast, Reliable & Secure Government and Digital Work.
-            </div>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-400 text-[11px]">
+            <div>© {new Date().getFullYear()} SP Fast Services. All Rights Reserved.</div>
+            <div>SP Fast Services Always With You · Digital &amp; Online Services</div>
           </div>
-
         </div>
       </footer>
 
-      {/* FLOATING WHATSAPP CHAT LAUNCHER WIDGET */}
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
-        {/* Expanded Quick Launcher Bubble */}
+      {/* MOBILE BOTTOM NAVIGATION BAR (Compact, <= 10% viewport height) */}
+      <nav
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#05112E] border-t border-blue-800/80 px-2 py-1.5 flex items-center justify-around shadow-2xl"
+        aria-label="Mobile navigation"
+      >
+        {[
+          { id: 'home', label: 'Home', icon: <Home className="w-4 h-4" /> },
+          { id: 'services', label: 'Services', icon: <LayoutGrid className="w-4 h-4" /> },
+          { id: 'about', label: 'About Us', icon: <Info className="w-4 h-4" /> },
+          { id: 'gallery', label: 'Gallery', icon: <ImageIcon className="w-4 h-4" /> },
+          { id: 'contact', label: 'Contact', icon: <Phone className="w-4 h-4" /> }
+        ].map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => scrollToSection(item.id, item.id)}
+            className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-semibold cursor-pointer ${
+              activeNav === item.id ? 'text-[#FACC15]' : 'text-slate-300'
+            }`}
+          >
+            {item.icon}
+            <span>{item.label}</span>
+          </button>
+        ))}
+      </nav>
+
+      {/* FLOATING WHATSAPP LAUNCHER */}
+      <div className="fixed bottom-16 md:bottom-6 right-4 md:right-6 z-50 flex flex-col items-end">
         {isChatWidgetOpen && (
-          <div className="mb-3 w-72 sm:w-80 bg-[#0c1630] border-2 border-emerald-500/70 rounded-3xl p-4 shadow-2xl space-y-3 animate-fadeIn">
-            <div className="flex items-center justify-between border-b border-blue-900 pb-2.5">
+          <div className="mb-3 w-72 sm:w-80 bg-white border border-slate-200 rounded-2xl p-4 shadow-2xl space-y-3">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-full bg-emerald-500 flex items-center justify-center text-white">
+                <div className="w-8 h-8 rounded-full bg-[#16A34A] flex items-center justify-center text-white">
                   <MessageCircle className="w-4 h-4 fill-current" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-white">SP Fast Services</div>
-                  <div className="text-[10px] text-emerald-400 font-semibold">● Online for instant help</div>
+                  <div className="text-xs font-bold text-[#071A4A]">SP Fast Services</div>
+                  <div className="text-[11px] text-[#16A34A] font-semibold">WhatsApp Help Desk</div>
                 </div>
               </div>
               <button
+                type="button"
                 onClick={() => setIsChatWidgetOpen(false)}
-                className="w-6 h-6 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center"
+                className="w-7 h-7 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center cursor-pointer"
+                aria-label="Close WhatsApp widget"
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs text-slate-300">
-              👋 Namaste! How can we assist you today? Pick a service below to chat on WhatsApp:
+            <p className="text-xs text-slate-600">
+              Select a topic below to open a pre-filled WhatsApp message:
             </p>
 
             <div className="space-y-1.5">
               {[
-                'Website Development',
+                'Website Designing & Development',
                 'Visiting Cards Printing',
+                'Digital Cards',
                 'GST Registration',
                 'Pan Card Services',
-                'Wedding Invitation Link'
-              ].map((s, idx) => (
+                'Wedding Invitation Links'
+              ].map((s) => (
                 <button
-                  key={idx}
+                  key={s}
+                  type="button"
                   onClick={() => {
                     handleOpenWhatsApp(`Hello SP Fast Services, I want to inquire about ${s}.`);
                     setIsChatWidgetOpen(false);
                   }}
-                  className="w-full text-left px-3 py-1.5 rounded-xl bg-blue-950 hover:bg-blue-900 text-xs text-slate-200 hover:text-white flex items-center justify-between border border-blue-800/60 transition-colors"
+                  className="w-full text-left px-3 py-2 rounded-xl bg-[#F4F7FC] hover:bg-blue-50 text-xs font-semibold text-[#0B1A3C] flex items-center justify-between border border-slate-200 cursor-pointer"
                 >
                   <span>{s}</span>
-                  <ChevronRight className="w-3.5 h-3.5 text-amber-400" />
+                  <ChevronRight className="w-3.5 h-3.5 text-[#0B358D]" />
                 </button>
               ))}
             </div>
 
             <button
+              type="button"
               onClick={() => {
                 handleOpenWhatsApp('Hello SP Fast Services, I have a question about your services.');
                 setIsChatWidgetOpen(false);
               }}
-              className="w-full py-2 bg-gradient-to-r from-emerald-500 to-green-600 text-slate-950 font-bold text-xs rounded-xl shadow-md text-center block"
+              className="w-full py-2.5 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs rounded-xl shadow-sm text-center cursor-pointer"
             >
               Start General WhatsApp Chat
             </button>
           </div>
         )}
 
-        {/* Floating Button */}
-        <div className="flex items-center gap-2">
-          {!isChatWidgetOpen && (
-            <span className="hidden sm:inline-block bg-[#091124] text-white text-xs font-bold px-3 py-1.5 rounded-full border border-emerald-500/50 shadow-xl">
-              Chat on WhatsApp
-            </span>
-          )}
-
-          <button
-            onClick={() => setIsChatWidgetOpen(!isChatWidgetOpen)}
-            aria-label="Toggle WhatsApp Consultation"
-            className="relative w-14 h-14 rounded-full bg-gradient-to-tr from-emerald-600 to-green-500 text-white flex items-center justify-center shadow-2xl shadow-emerald-500/50 hover:scale-110 active:scale-95 transition-all cursor-pointer"
-          >
-            {/* Ping effect */}
-            <span className="absolute -inset-1 rounded-full bg-green-500 opacity-40 animate-ping pointer-events-none" />
-            <MessageCircle className="w-7 h-7 fill-current relative z-10" />
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setIsChatWidgetOpen(!isChatWidgetOpen)}
+          aria-label="Open WhatsApp chat menu"
+          className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white flex items-center justify-center shadow-xl transition-transform duration-150 hover:scale-105 cursor-pointer"
+        >
+          <MessageCircle className="w-6 h-6 md:w-7 md:h-7 fill-current" />
+        </button>
       </div>
 
-      {/* SERVICE DETAILS VIP MODAL */}
+      {/* SERVICE DETAILS MODAL */}
       {activeServiceModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#041133]/75 backdrop-blur-xs"
+          onClick={() => setActiveServiceModal(null)}
+        >
           <div
-            className="relative w-full max-w-lg bg-[#0b142c] border-2 border-blue-600/80 rounded-3xl shadow-2xl p-6 sm:p-8 space-y-6 overflow-hidden max-h-[92vh] overflow-y-auto"
+            className="relative w-full max-w-lg bg-white border border-slate-200 rounded-3xl shadow-2xl p-6 sm:p-8 space-y-5 max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Top Accent Gradient Bar */}
-            <div className={`absolute top-0 left-0 right-0 h-2.5 bg-gradient-to-r ${activeServiceModal.gradient}`} />
-
-            {/* Modal Header */}
-            <div className="flex items-start justify-between gap-4 pt-1">
+            <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3.5">
-                <div className="p-3.5 rounded-2xl bg-white/20 border border-white/25 text-white shadow-inner">
+                <div className={`w-12 h-12 rounded-xl ${activeServiceModal.iconAccent} flex items-center justify-center shrink-0`}>
                   {activeServiceModal.icon}
                 </div>
                 <div>
-                  <h3 className="font-display font-black text-xl text-white leading-tight">
+                  <h3 className="font-display font-black text-xl text-[#071A4A] leading-tight">
                     {activeServiceModal.title}
                   </h3>
                   {activeServiceModal.hindi && (
-                    <span className="text-xs font-bold text-amber-300">
+                    <div className="text-xs font-bold text-[#0B358D] mt-0.5">
                       {activeServiceModal.hindi}
-                    </span>
+                    </div>
                   )}
-                  <p className="text-xs text-slate-300 mt-0.5">
-                    {activeServiceModal.subtitle}
-                  </p>
+                  <p className="text-xs text-slate-600 mt-0.5">{activeServiceModal.subtitle}</p>
                 </div>
               </div>
 
               <button
+                type="button"
                 onClick={() => setActiveServiceModal(null)}
-                className="w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center cursor-pointer"
+                aria-label="Close modal"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Speed & Turnaround Pill */}
-            <div className="flex items-center gap-2 p-2.5 rounded-xl bg-blue-950/90 border border-blue-800/80 text-xs">
-              <Clock className="w-4 h-4 text-amber-400 shrink-0" />
-              <span className="text-slate-300 font-medium">Estimated Delivery:</span>
-              <span className="text-amber-400 font-bold">{activeServiceModal.turnaround}</span>
+            <div className="flex items-center gap-2 p-3 rounded-xl bg-[#F4F7FC] border border-slate-200 text-xs">
+              <Clock className="w-4 h-4 text-[#B45309] shrink-0" />
+              <span className="text-slate-600 font-medium">Estimated Delivery:</span>
+              <span className="text-[#071A4A] font-bold">{activeServiceModal.turnaround}</span>
             </div>
 
-            {/* Highlights List */}
-            <div className="space-y-2.5 bg-[#070e20] p-4 rounded-2xl border border-blue-900/70">
-              <div className="text-xs font-bold text-amber-400 uppercase tracking-wider">
-                What's Included & Deliverables
+            <div className="space-y-2.5 bg-[#F8FAFC] p-4 rounded-2xl border border-slate-200">
+              <div className="text-xs font-bold text-[#0B358D] uppercase tracking-wider">
+                Included Deliverables
               </div>
               <ul className="space-y-2">
                 {activeServiceModal.highlights.map((h, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200">
-                    <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#0B1A3C]">
+                    <CheckCircle className="w-4 h-4 text-[#16A34A] shrink-0 mt-0.5" />
                     <span>{h}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Modal Actions */}
             <div className="space-y-3 pt-1">
               <button
+                type="button"
                 onClick={() => {
                   handleOpenWhatsApp(activeServiceModal.defaultMessage);
                   setActiveServiceModal(null);
                 }}
-                className="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-slate-950 font-display font-black text-sm sm:text-base shadow-xl flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3.5 px-5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-display font-extrabold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
-                <MessageCircle className="w-4 h-4 fill-current text-white" />
-                <span className="text-white">Inquire on WhatsApp (Instant Quote)</span>
+                <MessageCircle className="w-4 h-4 fill-current" />
+                <span>Inquire on WhatsApp Now</span>
               </button>
 
               <div className="grid grid-cols-2 gap-3">
                 <a
-                  href={`tel:+91${phoneNumber}`}
-                  className="py-2.5 px-4 rounded-xl bg-blue-900/70 hover:bg-blue-800 border border-blue-600/40 text-center text-xs font-bold text-white flex items-center justify-center gap-2"
+                  href={`tel:+91${PHONE_NUMBER}`}
+                  className="py-2.5 px-4 rounded-xl bg-[#071A4A] hover:bg-[#0B2B78] text-center text-xs font-bold text-white flex items-center justify-center gap-2"
                 >
-                  <Phone className="w-3.5 h-3.5 text-amber-400 fill-current" />
-                  <span>Call 7089900654</span>
+                  <Phone className="w-3.5 h-3.5 text-[#FACC15] fill-current" />
+                  <span>Call {PHONE_NUMBER}</span>
                 </a>
 
                 <button
-                  onClick={() => {
-                    handleCopy(activeServiceModal.defaultMessage, 'inquiry text');
-                  }}
-                  className="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-center text-xs font-bold text-slate-300 flex items-center justify-center gap-1.5 cursor-pointer"
+                  type="button"
+                  onClick={() => handleCopy(activeServiceModal.defaultMessage, 'inquiry text')}
+                  className="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-center text-xs font-bold text-[#0B1A3C] flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   <span>Copy Message</span>
                 </button>
               </div>
             </div>
-
           </div>
         </div>
       )}
 
-      {/* ORIGINAL VISITING CARD & BANNER PREVIEW MODAL */}
+      {/* HIGH-RESOLUTION VISITING CARD MODAL */}
       {showCardModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/92 backdrop-blur-md animate-fadeIn">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#041133]/85 backdrop-blur-xs"
+          onClick={() => setShowCardModal(false)}
+        >
           <div
-            className="relative w-full max-w-4xl bg-[#081024] border-2 border-amber-400/70 rounded-3xl shadow-2xl p-6 sm:p-8 space-y-6 max-h-[92vh] overflow-y-auto"
+            className="relative w-full max-w-4xl bg-white border border-slate-200 rounded-3xl shadow-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-blue-900 pb-4">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-4">
               <div>
-                <h3 className="text-xl font-bold font-display text-white">
-                  Original Visiting Card & Banner Assets
+                <h3 className="text-xl font-black font-display text-[#071A4A]">
+                  SP Fast Services — Official Visiting Card
                 </h3>
-                <p className="text-xs text-slate-400">
-                  Front and Back official designs of SP FAST SERVICES
+                <p className="text-xs text-slate-500">
+                  High-resolution Front &amp; Back card views
                 </p>
               </div>
               <button
+                type="button"
                 onClick={() => setShowCardModal(false)}
-                className="w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center cursor-pointer"
+                aria-label="Close card preview"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Back: Services Grid */}
               <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs font-bold text-amber-400">
-                  <span>Back Side: Services Grid</span>
-                  <span className="text-slate-400 text-[11px]">14 Core Online Services</span>
+                <div className="flex items-center justify-between text-xs font-bold text-[#071A4A]">
+                  <span>Front Side: Brand &amp; Contacts</span>
+                  <span className="text-slate-500 text-[11px]">{PHONE_NUMBER} · Pan India</span>
                 </div>
-                <div className="rounded-2xl overflow-hidden border border-blue-700/60 shadow-xl bg-[#041442]">
-                  <img
-                    src="/assets/aistudio/card_back_hd.webp"
-                    alt="SP Fast Services Card Back - Services Grid"
-                    className="w-full h-auto object-contain"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    onError={(e) => {
-                      if (e.currentTarget.src !== cardBackFast) {
-                        e.currentTarget.src = cardBackFast;
-                      }
-                    }}
-                  />
-                </div>
-              </div>
-
-              {/* Front: Logo & Contacts */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs font-bold text-amber-400">
-                  <span>Front Side: Brand & Contacts</span>
-                  <span className="text-slate-400 text-[11px]">7089900654 · Pan India</span>
-                </div>
-                <div className="rounded-2xl overflow-hidden border border-blue-700/60 shadow-xl bg-[#041442]">
+                <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-[#041442]">
                   <img
                     src="/assets/aistudio/card_front_hd.webp"
-                    alt="SP Fast Services Card Front - Banner & Contacts"
+                    alt="SP Fast Services Card Front"
                     className="w-full h-auto object-contain"
                     decoding="async"
                     referrerPolicy="no-referrer"
@@ -1528,12 +1680,34 @@ export default function App() {
                   />
                 </div>
               </div>
+
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-xs font-bold text-[#071A4A]">
+                  <span>Back Side: Services Grid</span>
+                  <span className="text-slate-500 text-[11px]">Online Services Directory</span>
+                </div>
+                <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-[#041442]">
+                  <img
+                    src="/assets/aistudio/card_back_hd.webp"
+                    alt="SP Fast Services Card Back"
+                    className="w-full h-auto object-contain"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      if (e.currentTarget.src !== cardBackFast) {
+                        e.currentTarget.src = cardBackFast;
+                      }
+                    }}
+                  />
+                </div>
+              </div>
             </div>
 
-            <div className="flex justify-end pt-2">
+            <div className="flex justify-end">
               <button
+                type="button"
                 onClick={() => setShowCardModal(false)}
-                className="px-6 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs hover:bg-amber-300 transition-colors cursor-pointer"
+                className="px-6 py-2.5 rounded-xl bg-[#071A4A] text-white font-bold text-xs hover:bg-[#0B2B78] cursor-pointer"
               >
                 Close Preview
               </button>
@@ -1542,14 +1716,13 @@ export default function App() {
         </div>
       )}
 
-      {/* FLOATING TOAST NOTIFICATION */}
+      {/* TOAST NOTIFICATION */}
       {toastMessage && (
-        <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-2xl flex items-center gap-2 animate-bounce">
-          <Check className="w-4 h-4 stroke-[3]" />
+        <div className="fixed bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 z-50 bg-[#071A4A] text-white border border-amber-400/50 font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-2xl flex items-center gap-2">
+          <Check className="w-4 h-4 text-[#FACC15]" />
           <span>{toastMessage}</span>
         </div>
       )}
-
     </div>
   );
 }
